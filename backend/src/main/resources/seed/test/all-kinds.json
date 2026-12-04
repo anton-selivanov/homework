@@ -1,0 +1,103 @@
+[
+  {
+    "kinds": [ "post" ],
+    "name": "Product-kinds test seed — post",
+    "body": "Seeded purely to hold the post kind's specs contract.",
+    "authors": [ "carol" ],
+    "subjects": [ "general" ],
+    "references": { "media": [], "links": [] },
+    "specs": {
+      "tags": [ "product-kinds", "test-seed" ],
+      "related": [],
+      "pocket": { "note": "free-form pairs are tolerated — pockets are just unknown keys" },
+      "sourceNote": "typed in a notebook"
+    }
+  },
+  {
+    "kinds": [ "occasion" ],
+    "name": "Product-kinds test seed — occasion",
+    "body": "Seeded purely to hold the occasion kind's specs contract.",
+    "authors": [ "carol" ],
+    "subjects": [ "general" ],
+    "references": { "media": [] },
+    "specs": {
+      "start": "2026-11-23T09:00:00Z",
+      "end": "2026-11-23T10:00:00Z",
+      "allDay": false,
+      "color": "#4a90d9",
+      "location": "Room 101"
+    }
+  },
+  {
+    "kinds": [ "question" ],
+    "name": "Product-kinds test seed — question",
+    "body": "Which city is the capital of France?",
+    "authors": [ "carol" ],
+    "subjects": [ "general" ],
+    "references": { "media": [], "links": [] },
+    "specs": {
+      "type": "CHOICE",
+      "options": [
+        { "text": "Paris", "score": 1.0 },
+        { "text": "Lyon", "score": 0.0 }
+      ],
+      "scorer": "PARTIAL_CREDIT",
+      "pocket": { "difficulty": "easy" }
+    }
+  },
+  {
+    "kinds": [ "subject" ],
+    "name": "Product-kinds test seed — subject",
+    "authors": [ "carol" ],
+    "subjects": [],
+    "references": { "links": [ "sibling-subject-id" ] },
+    "specs": {
+      "color": "#e8a33d",
+      "order": 3,
+      "parent": false,
+      "pocket": { "note": "the subject→subject hierarchy is a references link, not a specs field" }
+    }
+  },
+  {
+    "kinds": [ "quiz" ],
+    "name": "Product-kinds test seed — quiz",
+    "authors": [ "carol" ],
+    "subjects": [ "general" ],
+    "references": { "members": [ { "id": "question-product-uuid", "order": 1 } ] },
+    "specs": {}
+  },
+  {
+    "kinds": [ "answer" ],
+    "name": "Product-kinds test seed — answer",
+    "authors": [ "carol" ],
+    "subjects": [],
+    "references": { "links": [ "question-product-uuid" ] },
+    "specs": {
+      "value": "Paris",
+      "pocket": { "note": "the question it answers is a references link, not a specs field" }
+    }
+  },
+  {
+    "kinds": [ "proof" ],
+    "name": "Product-kinds test seed — proof",
+    "authors": [ "carol" ],
+    "subjects": [],
+    "references": { "links": [ "proof-post-uuid" ] },
+    "specs": {
+      "note": "read it — page 12",
+      "pocket": { "note": "the evidence post it points at is a references link, not a specs field" }
+    }
+  },
+  {
+    "kinds": [ "task" ],
+    "name": "Product-kinds test seed — task",
+    "authors": [ "carol" ],
+    "subjects": [],
+    "references": { "links": [ "errand-post-uuid" ] },
+    "specs": {
+      "weight": 2,
+      "order": 1,
+      "pocket": { "note": "the errand it belongs to is a references link, not a specs field" }
+    }
+  }
+]

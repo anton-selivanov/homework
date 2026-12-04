@@ -1,0 +1,26 @@
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  /* 10px below as well as above: without the bottom margin the row sits
+     flush against the info bar. */
+  margin: 10px 0;
+}
+
+.subjectBadge {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.scoreBadge {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}

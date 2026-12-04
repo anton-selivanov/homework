@@ -1,0 +1,63 @@
+/* Canonical borderless icon button, shared by every detail/list surface.
+   Replaces the per-page `.iconBtn` copies (PostDetail, PostCard,
+   OccasionDetail, AdminSubjects, EditSubject). */
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  background: none;
+  /* The global `button` rule paints `color: white` — irrelevant to emoji
+     glyphs, but inline `<svg>` icons stroke with `currentColor`, so pin an
+     explicit dark ink here. */
+  color: var(--color-text-strong);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition:
+    background-color 0.2s,
+    opacity 0.2s;
+}
+
+.iconBtn:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.iconBtn:active {
+  transform: scale(0.95);
+}
+
+.iconBtn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.iconBtn:disabled {
+  /* The global `button:disabled` gray fill outranks `.iconBtn`'s
+     `background: none` (element+pseudo beats one class) — re-pin it;
+     the fade below is the intended disabled cue. */
+  background: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dark top bars: a light-gray hover would be near-invisible, so wash white. */
+.iconBtnDark {
+  color: #ffffff;
+}
+
+.iconBtnDark:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Comfortable touch target on mobile. */
+@media (max-width: 768px) {
+  .iconBtn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

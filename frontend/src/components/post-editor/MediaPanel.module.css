@@ -1,0 +1,304 @@
+.field label {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+/* Image upload styles */
+.imageUploadArea {
+  position: relative;
+  border: 2px dashed var(--color-border, #d1d5db);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  background: var(--color-bg-secondary);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.imageUploadArea:hover {
+  border-color: var(--color-primary);
+  background: #f0f4ff;
+}
+
+/* Unified image panel styles */
+.imagePanel {
+  margin-top: 12px;
+}
+
+.imagePanelSectionLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary, #6b7280);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  margin-top: 10px;
+}
+
+.imagePanelSectionLabel:first-child {
+  margin-top: 0;
+}
+
+.imagePanelGrid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  width: 100% !important;
+  align-items: flex-start;
+  justify-content: flex-start !important;
+}
+
+.imagePanelItem {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-basis: 120px !important;
+  min-width: 90px !important;
+  max-width: 170px !important;
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+}
+
+.imagePanelItem img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--color-border, #d1d5db);
+  display: block;
+  cursor: grab;
+}
+
+.imagePanelItem img:active {
+  cursor: grabbing;
+}
+
+/* NEW upload badge */
+.uploadBadge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: #3b82f6;
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  z-index: 2;
+  letter-spacing: 0.05em;
+}
+
+.imagePanelItem .altTextInput {
+  width: 100%;
+  padding: 3px 6px;
+  border: none;
+  border-top: 1px solid var(--color-border, #d1d5db);
+  font-size: 0.7rem;
+  background: white;
+  margin-top: 2px;
+  border-radius: 0 0 4px 4px;
+}
+
+.fileInput {
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  position: absolute;
+}
+
+.uploadHint {
+  display: block;
+  color: var(--color-text-secondary, #6b7280);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.imagePreviewListInside {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.imagePreviewItem {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  width: calc(16.666% - 10px);
+  min-width: 100px;
+  max-width: 200px;
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.imagePreviewItem img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--color-border, #d1d5db);
+  display: block;
+}
+
+.altTextInput {
+  width: 100%;
+  padding: 4px 8px;
+  border: none;
+  border-top: 1px solid var(--color-border, #d1d5db);
+  font-size: 0.75rem;
+  background: white;
+}
+
+/* File trigger button - visible and clickable */
+.fileTrigger {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #f8f9fa;
+  border: 2px dashed var(--color-border, #d1d5db);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary, #6b7280);
+  transition: all 0.2s ease;
+  margin-bottom: 1rem;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.fileTrigger:hover {
+  background-color: #e2e8f0;
+  border-color: var(--color-primary);
+  color: #334155;
+}
+
+/* Mobile: bigger tap targets, no (non-functional) drag affordance, and an
+   explicit "Insert" button as the touch replacement for drag-and-drop. */
+@media (max-width: 768px) {
+  .imagePanelItem img {
+    cursor: default;
+  }
+
+  .imagePanelItem .removeImageBtn {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+
+  .imagePanelItem .altTextInput {
+    min-height: 44px;
+    font-size: 16px;
+    padding: 6px 8px;
+  }
+}
+
+/* The "Insert" action (the mobile touch replacement for drag-and-drop)
+   renders through the shared `ui/Button` (secondary/sm — the look lives in
+   ui/Button.module.css); only the top gap under the tile stays local. */
+.insertBtn {
+  margin-top: 6px;
+  min-height: 44px;
+}
+
+/* ── File tile (non-visual media: pdf, doc, zip, etc.) ────────────── */
+.fileTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  border: 1px solid var(--color-border, #d1d5db);
+  background: var(--color-bg-secondary);
+  cursor: grab;
+  gap: 4px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.fileTile:active {
+  cursor: grabbing;
+}
+
+.fileTileIcon {
+  color: var(--color-text-secondary, #6b7280);
+  display: flex;
+  align-items: center;
+}
+
+.fileTileName {
+  font-size: 0.65rem;
+  color: var(--color-text-strong);
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* ── Audio preview (in media panel) ───────────────────────────────────────── */
+.audioPreview {
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border, #d1d5db);
+  background: var(--color-bg-secondary);
+}
+
+/* ── YouTube preview (in media panel) ─────────────────────────────────────── */
+.youtubePreview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  border: 1px solid var(--color-border, #d1d5db);
+  background: var(--color-bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.youtubePreview iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* × remove-image control — the button itself is the shared `ui/IconButton`;
+   this rule keeps only the tile-specific chrome (the absolute overlay on the
+   preview + the dark circle) and applies to it via the merged `className`. */
+.imagePanelItem .removeImageBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.imagePanelItem .removeImageBtn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 768px) {
+  .fileTile {
+    cursor: default;
+  }
+}

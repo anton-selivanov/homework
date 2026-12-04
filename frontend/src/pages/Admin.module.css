@@ -1,0 +1,72 @@
+/* Admin hub — the landing page behind the 👑 Admin nav item. Groups the
+   admin-only actions (Subjects + Users) as large, tappable rows so the side
+   panel stays tidy (one Admin entry instead of two). Card styling mirrors the
+   other admin pages (e.g. AdminUsers). Password reset lives on the Users
+   edit page. */
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 12px;
+  }
+}
+
+/* Card shell: the generic box (bg/border/radius/shadow) comes from the global
+   `.ui-card` class (styles/card.css); the local rule keeps only what's unique
+   (the padding). The title + subtitle live in the shared `PageHeader`. */
+.card {
+  padding: 30px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.actionBtn:hover {
+  background: var(--color-bg-tertiary);
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.actionIcon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.actionText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.actionText strong {
+  font-size: 15px;
+  color: var(--color-text-primary);
+}
+
+.actionText small {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}

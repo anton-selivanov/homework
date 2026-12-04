@@ -1,0 +1,41 @@
+/* Sealed errand view — the read-only structure. The page-owned slots (back,
+   subject badge, the 👁 preview toggle + banner) are styled where they're built
+   (ErrandDetail.module.css); everything rendered by this component is styled
+   here. The info bar and the habit body live in the shared ErrandInfoBar /
+   HabitSection components (styled in their own modules). */
+
+.container {
+  padding: 24px;
+  /* max-width comes from the shared layout preference (`layoutStyle` prop,
+     via `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+/* The meta badge row (subject / assignee / kind / recurring / owner) is owned
+   by the shared `ErrandMetaBadges` — its `.badges` + `.scoreBadge` shell lives
+   in `ErrandMetaBadges.module.css` — so it's defined once and can't drift
+   between the sealed view and the `ErrandDetail` view mode. The sealed-only
+   "⚑ Report" link renders through the shared `ui/ReportLink` (indigo pill). */
+
+.content {
+  display: grid;
+  gap: 20px;
+}
+
+/* Rendered markdown (description) — reuse the surrounding palette. */
+.markdown {
+  color: var(--color-text-strong);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.markdown > * + * {
+  margin-top: 0.6em;
+}
+
+/* The sealed notice renders through the shared `ui/MetaRow` — the hairline +
+   muted look lives in one place. */

@@ -1,0 +1,123 @@
+.weeklyGridHeader {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr; /* title (left) · view switcher · week nav · add-occasion (right) */
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.weeklyGridHeader h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.weeklyGridWeekNav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.weeklyGridNavButton {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.weeklyGridNavButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.todayBtn {
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.arrowBtn {
+  padding: 0 10px;
+  font-size: 0.85rem;
+  line-height: 1;
+  justify-content: center;
+}
+
+/* "New occasion" — the shared `ui/CreateButton` (glyph + "+" badge) in its
+   `inverse` tone for this dark gradient bar; only the layout (right-align in
+   the header's grid, hidden on mobile where the FAB takes over) is local. */
+.addOccasionBtn {
+  justify-self: end;
+}
+
+.weeklyGridWeekLabel {
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Mobile (≤ 768px): compact, content-sized buttons. The "+ Occasion" button
+   is hidden here because the FAB (bottom-right) already provides that action. */
+@media (max-width: 768px) {
+  .weeklyGridHeader {
+    display: flex; /* override the desktop grid — stack the title over the centered nav */
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .weeklyGridHeader h2 {
+    font-size: 1.1rem;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .weeklyGridWeekNav {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .weeklyGridNavButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .arrowBtn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    justify-content: center;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .addOccasionBtn {
+    display: none;
+  }
+
+  .weeklyGridWeekLabel {
+    flex: 1 1 0;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

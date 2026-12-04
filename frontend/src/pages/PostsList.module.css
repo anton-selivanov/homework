@@ -1,0 +1,26 @@
+.grid {
+  /* No top padding: the header above (PostsControlPanel) already provides the
+      row-to-list gap via its margin-bottom (20px) — same single gap as the
+      errands list. Adding the grid's own top padding on top of it doubled it. */
+  padding: 0 24px 24px;
+  margin: 0 auto;
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+}
+
+@media (max-width: 768px) {
+  .grid {
+    padding: 0 12px 12px;
+  }
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 40px;
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: #ef4444;
+}

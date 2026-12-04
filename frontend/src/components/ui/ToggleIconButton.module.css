@@ -1,0 +1,96 @@
+/* Canonical aria-pressed icon toggle. Replaces the per-surface copies that each
+   re-fought the leaked global `button` element rules (PostsControlPanel, Search,
+   ErrandList): one square ghost button + two on/off models + an optional OFF slash. */
+.toggle {
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0; /* pin — the leaked global `button { margin }` would nudge it off the row */
+  border: none;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  flex: none;
+  line-height: 1;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    filter 0.15s ease;
+}
+
+.toggle:hover {
+  background: #f1f5f9; /* pin — overrides the global blue `button:hover` fill */
+}
+
+.toggle:focus-visible {
+  outline: 2px solid #4a6ea9;
+  outline-offset: 2px;
+}
+
+.toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* Compact glyph — the Search domain chips keep their smaller icon on this control. */
+.sm .icon {
+  font-size: 18px;
+}
+
+/* ── tone: flag — a color-driven text glyph (⚑). OFF is muted grey, ON is a
+      "lit" green, so it reads as a switch rather than a dimmed icon. ── */
+.flagOff {
+  color: #94a3b8;
+}
+.flagOff:hover {
+  background: #f1f5f9;
+  color: #64748b;
+}
+.flagActive {
+  color: #16a34a;
+}
+.flagActive:hover {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* ── tone: dim — a filter-driven emoji. OFF is greyscaled+faded, ON is full
+      colour — the icon "lights up" without changing shape. ── */
+.dimOff .icon {
+  filter: grayscale(100%) opacity(0.6);
+}
+.dimActive .icon {
+  filter: none;
+}
+
+/* Comments OFF: a diagonal slash through the icon reads "hidden". */
+.slash {
+  position: relative;
+}
+.slash::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #94a3b8;
+  transform: rotate(45deg);
+}
+
+/* 44px mobile tap target (matches the other row controls). */
+@media (max-width: 768px) {
+  .toggle {
+    width: 44px;
+    height: 44px;
+  }
+}

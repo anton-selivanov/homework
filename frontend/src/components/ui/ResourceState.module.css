@@ -1,0 +1,13 @@
+.state {
+  padding: 20px;
+  text-align: center;
+}
+
+.state p {
+  margin: 0 0 12px;
+  color: var(--color-text-strong);
+}
+
+.error p {
+  color: #b91c1c;
+}

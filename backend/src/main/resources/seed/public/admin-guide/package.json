@@ -1,0 +1,95 @@
+{
+  "id": "admin-guide",
+  "name": "Admin Guide",
+  "description": "For editors and admins: subjects, writing, the admin hub, user management, the audit log, and seeders.",
+  "data": {
+    "book": {
+      "subject": {
+        "name": "Admin Guide",
+        "description": "For the people who run the classroom — structure, teaching, and the household.",
+        "color": "#5D4037",
+        "orderNumber": 91
+      },
+      "authorUsername": "admin",
+      "pages": [
+        {
+          "token": "WELCOME",
+          "title": "Admin Guide — Welcome",
+          "body": "# Welcome to the Admin Guide\n\n> **📘 Admin Guide** · _page 1 of 9_\n> ← [Prev](@CONTENTS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@ROLES@?plain=1) →\n\nThis guide is for the people who **run the classroom** — EDITORs and ADMINs. Where the **User guide** is about reading and practising, this one is about building it: the shelves (subjects), the teaching (posts and media), the checking (reports), and the machinery of the household (users, the audit log, and seeders).\n\nYou will be able to:\n\n- **Structure** the material into subjects and file content under them → [Subjects](@ORGANISE@)\n- **Teach** — write posts, add media, and thread comments → [Writing](@WRITE@)\n- **Manage the household** — the admin hub, user accounts, the audit log → [Admin hub](@ADMIN@)\n- **Seed** — run or drop self-contained content packages → [Seeders](@SEEDS@)\n\nRoles: **ADMIN** ⊃ **EDITOR** ⊃ **READER**. Most of this guide is EDITOR+; the hub, user management, the audit log and seeders are ADMIN-only. See [Roles & Permissions](@ROLES@).\n\n> **📘 Admin Guide** · _page 1 of 9_\n> ← [Prev](@CONTENTS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@ROLES@?plain=1) →"
+        },
+        {
+          "token": "ROLES",
+          "title": "Admin Guide — Roles & Permissions",
+          "body": "# Roles & Permissions\n\n> **📘 Admin Guide** · _page 2 of 9_\n> ← [Prev](@WELCOME@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@ORGANISE@?plain=1) →\n\nEvery account has one of three roles, and a higher role *includes* everything the lower one can do:\n\n```mermaid\nflowchart TB\n  subgraph A [ADMIN]\n    subgraph E [EDITOR]\n      R[READER]\n    end\n  end\n```\n\n| Role | Can … |\n| --- | --- |\n| **READER** | View content and *practise* — read posts, browse the calendar, take quizzes, tick habits, complete checklists. |\n| **EDITOR** | Everything a READER can do, plus create and edit posts, subjects, occasions, errands and quiz pools. |\n| **ADMIN** | Everything an EDITOR can do, plus manage user accounts, review the audit log, and run or drop seeders. |\n\n**The admin levers**\n\n- **Subjects** — the curriculum shelves and parent scoping → [Subjects](@ORGANISE@).\n- **Content** — the posts, media and comments that carry the teaching → [Writing](@WRITE@).\n- **People** — accounts, roles, passwords → [Managing users](@USERS@).\n- **The trail** — the append-only audit log → [The audit log](@AUDIT@).\n- **Seeders** — self-contained content packages → [Seeders](@SEEDS@).\n\nRoles are set by an ADMIN on the [users page](@USERS@).\n\n> **📘 Admin Guide** · _page 2 of 9_\n> ← [Prev](@WELCOME@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@ORGANISE@?plain=1) →"
+        },
+        {
+          "token": "ORGANISE",
+          "title": "Admin Guide — Organising: subjects",
+          "body": "# Organising: Subjects\n\n> **📘 Admin Guide** · _page 3 of 9_\n> ← [Prev](@ROLES@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@WRITE@?plain=1) →\n\nA **subject** is a shelf. Every post, occasion and errand is filed under a subject, so the home feed and search show a *curriculum* rather than a firehose of articles:\n\n@media:subjects@\n\n**What a subject gives you**\n\n- **Grouping** — a name, a colour, an optional description, and a position in the list.\n- **Hierarchy** — a subject can have *child* subjects (for example *English → Reading*), so a curriculum can branch without a new top-level shelf.\n- **Visibility** — who may see it. This is the main lever for scoping material to a person instead of broadcasting it to everyone.\n\n**Working with subjects**\n\n1. Create a subject — name, colour, description, and an optional parent.\n2. File content under it — every post, occasion and errand picks a subject.\n3. Add child subjects to go deeper.\n4. Set visibility to match who should see it.\n\nSubjects are cheap and safe: renaming or re-ordering one never breaks the content filed under it.\n\n> **📘 Admin Guide** · _page 3 of 9_\n> ← [Prev](@ROLES@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@WRITE@?plain=1) →"
+        },
+        {
+          "token": "WRITE",
+          "title": "Admin Guide — Writing",
+          "body": "# Writing: Posts, Media & Comments\n\n> **📘 Admin Guide** · _page 4 of 9_\n> ← [Prev](@ORGANISE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@ADMIN@?plain=1) →\n\nWriting a post is where the teaching lives. Open **Posts → New** and you get a live markdown editor with media upload beside it:\n\n@media:new-post@\n\n**Writing a good post**\n\n- **One idea per post.** If it is two ideas, make two posts and link them.\n- **Headings over walls of text** — a reader should be able to skim and find the point.\n- **Put media where it is used**, not dumped at the end — a picture next to the sentence it explains.\n- **End with a question or a task** when you want a reaction; that is what comments and errands are for.\n\n**Media** — upload an image, PDF, video or audio and drop it into the body where you need it. The file is stored once and referenced, so the same media can be reused in more than one post.\n\n**Cross-links** — reference another post, errand or occasion and the app turns it into an in-app link, so the material stays connected instead of scattered.\n\n**Threaded comments** — a comment is a short post linked to its parent; any signed-in user can join the thread on a post they can see.\n\n> **📘 Admin Guide** · _page 4 of 9_\n> ← [Prev](@ORGANISE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@ADMIN@?plain=1) →"
+        },
+        {
+          "token": "ADMIN",
+          "title": "Admin Guide — Admin hub",
+          "body": "# The Admin Hub\n\n> **📘 Admin Guide** · _page 5 of 9_\n> ← [Prev](@WRITE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@USERS@?plain=1) →\n\nThe **admin hub** is where an ADMIN runs the household. It is separate from the content screens and is the only place that can manage people and the seeders:\n\n@media:admin@\n\nFrom here an admin can:\n\n- **Manage subjects** — the curriculum shelves and parent scoping → [Subjects](@ORGANISE@).\n- **Manage users** — create accounts, set roles, and reset passwords → [Users](@USERS@).\n- **Review the audit log** — the append-only trail of what changed and by whom → [Audit log](@AUDIT@).\n- **Run or drop seeders** — self-contained content packages → [Seeders](@SEEDS@).\n\nOnly an ADMIN sees this hub; an EDITOR and a READER do not.\n\n> **📘 Admin Guide** · _page 5 of 9_\n> ← [Prev](@WRITE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@USERS@?plain=1) →"
+        },
+        {
+          "token": "USERS",
+          "title": "Admin Guide — Managing users",
+          "body": "# Managing Users\n\n> **📘 Admin Guide** · _page 6 of 9_\n> ← [Prev](@ADMIN@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@AUDIT@?plain=1) →\n\nThe **users** page is where an ADMIN creates and manages accounts:\n\n@media:users@\n\n- **Create an account** — a username, an email, and a starting password.\n- **Set the role** — ADMIN, EDITOR or READER (see [Roles & Permissions](@ROLES@)).\n- **Set the parent flag** — a parent sees all family content, including a child’s subjects.\n- **Reset a password** — set a new one when someone is locked out.\n\nCreating or editing an account is an ADMIN action. An EDITOR does the teaching and the checking; only an ADMIN changes who may do it.\n\n> **📘 Admin Guide** · _page 6 of 9_\n> ← [Prev](@ADMIN@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@AUDIT@?plain=1) →"
+        },
+        {
+          "token": "AUDIT",
+          "title": "Admin Guide — The audit log",
+          "body": "# The Audit Log\n\n> **📘 Admin Guide** · _page 7 of 9_\n> ← [Prev](@USERS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@SEEDS@?plain=1) →\n\nThe **audit log** is the append-only record of what happened and by whom:\n\n@media:logs@\n\nIt captures the significant actions — posts, media, subjects and occasions being created or changed, logins, and seeder runs. Two rules make it trustworthy:\n\n- **It cannot be edited** — a change is a new entry, not a rewrite.\n- **It says who** — every entry names the account that acted and when.\n\nUse it to answer “who changed this post, and when?” or “what did this account do today?” Filter by action to narrow the trail.\n\n> **📘 Admin Guide** · _page 7 of 9_\n> ← [Prev](@USERS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@SEEDS@?plain=1) →"
+        },
+        {
+          "token": "SEEDS",
+          "title": "Admin Guide — Seeders",
+          "body": "# Seeders\n\n> **📘 Admin Guide** · _page 8 of 9_\n> ← [Prev](@AUDIT@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@CONTENTS@?plain=1) →\n\nA **seeder** is a self-contained package of content that can be added to — or removed from — the classroom in one step. The **seeds** page lists them and lets an ADMIN run or drop each one:\n\n@media:seeds@\n\n**The built-in seeders**\n\n- **Example classroom** — a working family: a few parents and kids, sample posts, occasions, an errand and a quiz, plus the mechanics (a comment, a proof, an auto-report).\n- **The guides** — the three in-app guides (User, Admin and Developer) you are reading, with their screenshots.\n\n**Run and drop**\n\n- **Run** a seeder to add its content; it is idempotent, so running it again does not duplicate anything. A run *claims* its rows.\n- **Drop** a seeder to remove exactly that seeder’s content — nothing else is touched.\n\nSeeders are how a new household gets a starter classroom, and how a demo can be wiped clean. (How a seeder package is built is covered in the **Developer guide**.)\n\n> **📘 Admin Guide** · _page 8 of 9_\n> ← [Prev](@AUDIT@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@CONTENTS@?plain=1) →"
+        },
+        {
+          "token": "CONTENTS",
+          "title": "Admin Guide — Table of Contents",
+          "body": "# Table of Contents\n\n> **📘 Admin Guide** · _page 9 of 9_\n> ← [Prev](@SEEDS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@WELCOME@?plain=1) →\n\nThe whole guide, in the order to read it:\n\n1. **[Welcome](@WELCOME@)** — who this guide is for.\n2. **[Roles & Permissions](@ROLES@)** — the roles and the admin levers.\n3. **[Organising: subjects](@ORGANISE@)** — the curriculum shelves.\n4. **[Writing: posts & media](@WRITE@)** — where the teaching lives.\n5. **[The admin hub](@ADMIN@)** — running the household.\n6. **[Managing users](@USERS@)** — accounts, roles, passwords.\n7. **[The audit log](@AUDIT@)** — the append-only trail.\n8. **[Seeders](@SEEDS@)** — content packages you can run or drop.\n\nStart at the [welcome page](@WELCOME@) if this is your first time. Reading and practising (the day-to-day use) is covered in the **User guide**.\n\n> **📘 Admin Guide** · _page 9 of 9_\n> ← [Prev](@SEEDS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@WELCOME@?plain=1) →"
+        }
+      ]
+    },
+    "media": [
+      {
+        "token": "subjects",
+        "file": "media/admin__subjects.png",
+        "alt": "The subjects (curriculum) page"
+      },
+      {
+        "token": "new-post",
+        "file": "media/editor__new-post.png",
+        "alt": "The post editor with a markdown pane and media upload"
+      },
+      {
+        "token": "admin",
+        "file": "media/admin__admin.png",
+        "alt": "The admin hub"
+      },
+      {
+        "token": "users",
+        "file": "media/admin__users.png",
+        "alt": "The user management page"
+      },
+      {
+        "token": "logs",
+        "file": "media/admin__logs.png",
+        "alt": "The audit log"
+      },
+      {
+        "token": "seeds",
+        "file": "media/admin__seeds.png",
+        "alt": "The seeders page"
+      }
+    ]
+  }
+}

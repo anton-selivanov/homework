@@ -1,0 +1,57 @@
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* The main column wrapper (info bar + kind sections) — plain block flow. */
+.main {
+  min-width: 0;
+}
+
+.header {
+  margin-bottom: 20px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--color-text-primary);
+}
+
+.subjectBadge {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* The info bar (due date + progress + report link) is the shared
+   components/errands/ErrandInfoBar component — styled in its own module. */
+
+/* The kind sections (Tasks / Quiz / Habit) are the shared
+   components/errands/ErrandKindContent component — styled in its own module. */
+
+/* Rendered markdown (description) — reuse the surrounding palette. Sits between
+   the info bar and the kind card, so a bottom margin clears the card below. */
+.markdown {
+  color: var(--color-text-strong);
+  line-height: 1.6;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.markdown > * + * {
+  margin-top: 0.6em;
+}

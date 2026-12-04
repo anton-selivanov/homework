@@ -1,0 +1,83 @@
+/* The canonical button primitive — one shape + one of three tones (primary /
+   secondary / danger). Every "primary CTA" in the app (Save / Add / Create, the
+   dialog confirm, and the habit "Write proof" link) renders through here, so the
+   tone, size, weight and hover behaviour live in exactly one place.
+   `SubmitButton` is the loading-aware wrapper on top of this; passing `to`
+   renders the button as a router <Link>. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Primary — the default. Blue `--color-primary` (the design system's primary). */
+.primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+/* Secondary — the neutral "Cancel". */
+.secondary {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.secondary:hover:not(:disabled) {
+  background: #cbd5e1;
+}
+
+/* Danger — the destructive confirm ("Delete"). */
+.danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+/* Ghost — the quiet "Clear / Reset / Retry / Link" text button: transparent,
+   dark text, grey hover. Overrides the global white-on-blue `button` default
+   (background: none + an explicit dark colour, so the glyph stays visible). */
+.ghost {
+  background: none;
+  color: var(--color-text-soft);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--color-border-light);
+}
+
+.ghost:disabled {
+  background: none;
+}
+
+/* Compact size for inline / toolbar contexts (the 34px control line tier). */
+.sm {
+  padding: 4px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+}

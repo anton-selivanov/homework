@@ -1,0 +1,41 @@
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  /* Same top-of-screen chrome as the other add/edit pages (`EditOccasion`):
+     title row 24px below the top edge, 12px on mobile. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.status {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: 24px 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Mobile: tighter margins (matches `EditOccasion`). */
+@media (max-width: 768px) {
+  .container {
+    margin: 12px auto;
+    padding: 0 12px;
+  }
+}

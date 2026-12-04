@@ -1,0 +1,10 @@
+/* QuizTake (full take page) — page chrome only. The question cards, the
+   submit button and their styles live in `components/quiz/QuizTakeForm.module.css`
+   (shared with the inline errand-page take form). */
+
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}

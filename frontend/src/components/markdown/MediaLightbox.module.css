@@ -1,0 +1,149 @@
+/* Full-screen image presentation. The overlay owns its chrome buttons (same
+   idiom as ui/ConfirmDialog — a dialog defines its own button styles). */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* --z-modal, matching ConfirmDialog's overlay */
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image {
+  /* Leave room for the edge arrows and the caption strip. */
+  max-width: calc(100vw - 120px);
+  max-height: calc(100vh - 120px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  user-select: none;
+}
+
+/* Full-screen PDF, presented by the browser's native viewer. It fills the
+   stage (no object-fit — the document has its own scrolling / zoom); leave
+   room for the edge arrows and the caption strip. */
+.pdf {
+  width: calc(100vw - 96px);
+  height: calc(100vh - 112px);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  background: #ffffff;
+}
+
+/* Shared edge/close control look; visibility is driven by `.controlsVisible`
+   on the overlay so the controls fade out while the mouse is idle. */
+.arrowPrev,
+.arrowNext,
+.closeBtn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  /* The global `button` rule paints `color: white` — pin it anyway so the
+     chevrons / ✕ survive a future change to that reset. */
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--transition-base),
+    background-color var(--transition-fast);
+}
+
+.arrowPrev {
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+}
+
+.arrowNext {
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+}
+
+.closeBtn {
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+}
+
+.arrowPrev:hover,
+.arrowNext:hover,
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.arrowPrev:focus-visible,
+.arrowNext:focus-visible,
+.closeBtn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+.caption {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 80vw;
+  color: #e5e7eb;
+  font-size: var(--font-size-sm);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.alt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.counter {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controls appear while the mouse is active and fade out when idle. */
+.controlsVisible .arrowPrev,
+.controlsVisible .arrowNext,
+.controlsVisible .closeBtn,
+.controlsVisible .caption {
+  opacity: 1;
+}
+
+/* Comfortable touch targets on mobile. */
+@media (max-width: 768px) {
+  .arrowPrev,
+  .arrowNext,
+  .closeBtn {
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+  }
+
+  .image {
+    max-width: calc(100vw - 96px);
+    max-height: calc(100vh - 96px);
+  }
+
+  .pdf {
+    width: calc(100vw - 72px);
+    height: calc(100vh - 88px);
+  }
+}

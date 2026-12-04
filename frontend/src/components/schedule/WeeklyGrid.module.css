@@ -1,0 +1,40 @@
+.weeklyGridContainer {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.weeklyGridTopHeader {
+  display: flex;
+  border-bottom: 2px solid var(--color-border-light);
+  background: var(--color-bg-secondary);
+}
+
+.weeklyGridCornerCell {
+  width: 80px;
+  min-width: 80px;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--color-border-light);
+}
+
+.weeklyGridBody {
+  display: flex;
+  position: relative;
+  /* Each column keeps its full (14h) natural height so this is a scroll
+     *viewport*, not a fixed canvas: when the body is shorter than the grid it
+     scrolls, rather than clipping the columns. (The height itself is set inline
+     in WeeklyGrid from GRID_HEIGHT — the same constant that defines HOUR_PX — so
+     the canvas can't drift from the pixel math.) */
+  align-items: flex-start;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+}

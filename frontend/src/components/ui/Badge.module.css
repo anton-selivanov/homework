@@ -1,0 +1,35 @@
+/* The shared kind-badge pill (glyph + label). One look for "flagging" pills
+   app-wide; `SubjectBadge` keeps its subject-specific auto-coloured look. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Info — the blue "⚑ report" / "💬 comment" flag on post cards. */
+.info {
+  color: var(--color-primary);
+  background: #e7f0ff;
+  border: 1px solid #bcd4f5;
+}
+
+/* Neutral — the quiet grey flag (search-result cards). */
+.neutral {
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+
+.icon {
+  font-size: 11px;
+  line-height: 1;
+}

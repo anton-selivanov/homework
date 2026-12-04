@@ -1,0 +1,13 @@
+/* The canonical form action row (see `FormActions.tsx`): the "Cancel + Save"
+   footer shared by the editor forms. The buttons themselves render through
+   `ui/Button` (tone `secondary` cancel + `primary` save), so this module only
+   owns the row layout — hosts add their own chrome via the `className` prop
+   (e.g. the post editor's sticky mobile bar). */
+.actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}

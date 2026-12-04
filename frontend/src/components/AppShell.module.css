@@ -1,0 +1,35 @@
+/* AppShell layout. Uses CSS Modules so class names don't leak globally.
+   The left margin reserves space for the fixed Sidebar. The default
+   (expanded) width is 240px; `.narrow` (set by AppShell) reduces it to 64px
+   when the user collapses the Sidebar. */
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+  overflow: auto;
+  margin-left: 240px;
+}
+
+.narrow {
+  margin-left: 64px;
+}
+
+.main {
+  flex: 1;
+  /* min-width: 0 lets this flex child shrink below its content width so wide
+     children reflow inside it instead of forcing the whole shell to overflow. */
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Mobile: reserve space for the bottom tab bar (plus its safe-area inset) so
+   content is never hidden behind it. */
+.mainMobile {
+  margin-left: 0;
+  padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom));
+  /* Prevent any child from leaking past the viewport edge.
+     `clip` is preferred over `hidden` (doesn't create a new scroll container). */
+  overflow-x: clip;
+}

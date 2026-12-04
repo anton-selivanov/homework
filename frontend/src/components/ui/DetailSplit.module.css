@@ -1,0 +1,22 @@
+.split {
+  display: grid;
+  align-items: start;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+/* Multi-column (split) mode: the comments render as a side panel BESIDE the
+   main column (not stacked below it), so drop the stacked-mode divider that
+   CommentSection applies to itself (`margin-top` + `border-top` + `padding-top`
+   in CommentSection.module.css) — otherwise it pushes the panel ~54px below
+   the content. Written as `.split.splitActive > *` (two classes, (0,2,0)) so it
+   outranks the single-class `.section` divider ((0,1,0)) regardless of the
+   order Vite injects the two modules; the reset keeps both grid items flush
+   at the row's top. */
+.splitActive > * {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0;
+}

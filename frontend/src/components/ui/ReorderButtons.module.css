@@ -1,0 +1,37 @@
+/* The shared ↑ / ↓ reorder control — one look for the whole app. Replaces the
+   per-page `.orderMoveBtn` (quiz editor) and `.orderBtn` (quiz take form),
+   which were the same recipe copy-pasted and drift-prone. The wrapper carries
+   the small gap the old `.orderMove` / `.orderButtons` spans provided. */
+
+.wrap {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.btn:not(:disabled):hover {
+  background: #eef2ff;
+  border-color: var(--color-accent);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

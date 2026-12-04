@@ -1,0 +1,88 @@
+# Homework - Docker Compose Deployment
+# Target: Ubuntu VM on macOS with Docker Desktop / docker daemon
+# Scale: ~3 family members + <1000 classmates (read-only guests)
+
+services:
+  # ── PostgreSQL Database ───────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: homework-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: appdb
+      POSTGRES_USER: ${DB_USER:-studyuser}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT_HOST:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=${DB_PASSWORD} pg_isready -U ${DB_USER:-studyuser} -d appdb -h 127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-net
+
+  # ── Backend (Spring Boot) ─────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: homework-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/appdb
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-studyuser}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      SPRING_JACKSON_TIME_ZONE: UTC
+      TZ: UTC
+      # First-boot seeding is OFF by default (D25 — the app launches without seeding);
+      # set APP_SEED_ENABLED=true on instances that should create the sample accounts
+      # and content.
+      APP_SEED_ENABLED: ${APP_SEED_ENABLED:-false}
+    ports:
+      - "${BACKEND_PORT_HOST:-8081}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - app-net
+    healthcheck:
+      # /v3/api-docs is the one stable unauthenticated endpoint (API reads
+      # now require a JWT, so /api/post is no longer usable here).
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/v3/api-docs || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ── Frontend (Nginx serves static React build) ───────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: homework-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT_HOST:-80}:80"
+    depends_on:
+      - backend
+    networks:
+      - app-net
+
+volumes:
+  pgdata:
+    driver: local
+  uploads:
+    driver: local
+
+networks:
+  app-net:
+    driver: bridge

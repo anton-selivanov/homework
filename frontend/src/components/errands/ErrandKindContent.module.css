@@ -1,0 +1,5 @@
+/* The kind sections (Tasks / Quiz / Habit) stack in the content column. */
+.content {
+  display: grid;
+  gap: 20px;
+}

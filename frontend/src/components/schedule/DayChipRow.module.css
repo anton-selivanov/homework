@@ -1,0 +1,86 @@
+.chipRow {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.chip {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--color-bg-primary);
+  color: var(--color-text-strong);
+  cursor: pointer;
+  padding: 6px 8px;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+/* Very narrow phones (<= 400px, e.g. iPhone SE): tighter chips so all 7
+   still fit without requiring horizontal scroll. */
+@media (max-width: 400px) {
+  .chipRow {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .chip {
+    min-width: 36px;
+    padding: 4px;
+  }
+
+  .dayName {
+    font-size: 0.55rem;
+  }
+
+  .dayNumber {
+    font-size: 0.9rem;
+  }
+}
+
+.chip:hover {
+  background: #eef2ff;
+}
+
+.chip.today .dayNumber {
+  color: var(--color-primary);
+}
+
+.chip.selected {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.chip.selected .dayNumber {
+  background: #3b82f6;
+  color: var(--color-text-inverse);
+  border-radius: 8px;
+  padding: 0 6px;
+}
+
+.dayName {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+}
+
+.dayNumber {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}

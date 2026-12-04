@@ -1,0 +1,14 @@
+/* Shared errand content card (one per kind: Tasks / Quiz / Habit).
+   Previously duplicated verbatim as `.section` in both
+   ErrandDetail.module.css and SealedErrandView.module.css; now defined once
+   here so the two renderings can't drift. */
+.section {
+  background: white;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* The card heading (e.g. "Tasks" / "Habit") renders through the shared
+   `ui/SectionHeader` (ui/SectionHeader.module.css) — the same row as the
+   CommentSection / QuestionList headings, so it can't drift. */

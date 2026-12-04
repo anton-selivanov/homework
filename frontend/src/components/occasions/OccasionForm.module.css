@@ -1,0 +1,59 @@
+/* The occasion create/edit form card + fields (moved out of
+   `pages/EditOccasion.module.css`, which keeps the page chrome: container, top
+   bar, and action group). The field-pair grids' track count is set inline from
+   the shared layout preference (`fieldGridColumns`). */
+
+/* Card shell: the generic box (bg/border/radius/shadow) comes from the global
+   `.ui-card` class (styles/card.css); the local rule keeps only what's unique. */
+.card {
+  padding: 24px;
+  animation: fadeIn 0.3s ease;
+  /* One vertical rhythm for the whole form: the stacked field blocks (the
+     Title/Subject, Start/End, Location/Color grids + the description editor)
+     sit in a flex column, so every label clears the control above it by the
+     same amount instead of relying on a stray child margin. */
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Field-pair grids (Title / Subject, Start / End, Location / Color): the track
+   count is set inline from the shared layout preference (`fieldGridColumns`).
+   column-gap matches each DateTimeRow's own 16px date↔time gap, so every field
+   in the row is evenly spaced. `row-gap` keeps the rhythm when a field row
+   stacks into a single column; the gap BETWEEN these stacked grids is the
+   `.card` flex-column gap above (one rhythm for the whole form). */
+.fieldGrid {
+  display: grid;
+  align-items: start;
+  column-gap: 16px;
+  row-gap: 18px; /* vertical rhythm when a field row stacks in single-column mode */
+}
+
+/* The Title / Subject / Location / Color fields now use the shared `ui/`
+   primitives (`TextField`, `SelectField`, `Field`) — one look for the whole app. */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile: roomier card, comfortable touch targets. */
+@media (max-width: 768px) {
+  .card {
+    padding: 16px;
+  }
+}
+
+/* Respect user preference to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

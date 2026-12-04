@@ -1,0 +1,73 @@
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* The top bar (back + layout selector · title · actions) now renders through
+   the shared `ui/PageHeader` primitive (`layout="detail"`, styled in ui/PageHeader.module.css). */
+
+.article {
+  background: var(--color-bg-primary);
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 28px 28px 20px;
+}
+
+/* The main column wrapper (content + meta) — plain block flow. */
+.main {
+  min-width: 0;
+}
+
+.subject {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #eef2ff;
+  color: #4338ca;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.content {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #1f2937;
+}
+
+/* The metadata line (Author · Subject · Created · Updated) renders through the
+   shared `ui/MetaRow` — the hairline + muted look lives in one place. */
+
+/* Inline edit mode: the shared PostEditorForm in a detail-page card (the
+   wide-page, no-modal idiom shared with the quiz/errand editors). */
+.editCard {
+  background: var(--color-bg-primary);
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 28px 28px 20px;
+}
+
+/* Mobile: full-bleed card, comfortable 16px reading text, tappable controls. */
+@media (max-width: 768px) {
+  .container {
+    margin: 12px auto;
+    padding: 0 12px;
+  }
+
+  .article {
+    padding: 20px 16px 16px;
+    border-radius: 10px;
+  }
+
+  .editCard {
+    padding: 20px 16px 16px;
+    border-radius: 10px;
+  }
+
+  .content {
+    font-size: 16px;
+  }
+}

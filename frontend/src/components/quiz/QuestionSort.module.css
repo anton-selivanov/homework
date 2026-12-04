@@ -1,0 +1,96 @@
+/* Interactive SORT question: a card stack plus the target areas to sort into. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The card stack — also a drop zone (drop a placed card here to take it back). */
+.tray {
+  min-height: 56px;
+  padding: 10px;
+  border: 1.5px dashed var(--color-border-light);
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.trayHint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.area {
+  border: 1.5px solid var(--color-border-light);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 84px;
+}
+
+/* A card is selected (click-to-place): light up the areas as drop targets. */
+.areaReady {
+  border-color: #a5b4fc;
+  background: #f5f7ff;
+}
+
+.areaHead {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card {
+  font: inherit;
+  font-size: 14px;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-light);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  cursor: grab;
+}
+
+/* The global `button:hover` in index.css paints every button's background
+   var(--color-primary-hover) — a dark navy — and it beats the card's own
+   background on hover (same specificity trap as QuestionMatch's chips). Pin the
+   background on hover so the light base / selected cards stay light. */
+.card:hover {
+  border-color: #c7d2fe;
+  background: var(--color-bg-primary);
+}
+
+/* A placed card (inside an area): clicking it returns it to the stack. */
+.placed {
+  cursor: pointer;
+}
+
+.selected {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+
+.selected:hover {
+  background: #eef2ff;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}

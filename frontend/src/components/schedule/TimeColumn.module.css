@@ -1,0 +1,38 @@
+.weeklyGridTimeColumn {
+  width: 80px;
+  min-width: 80px;
+  border-right: 1px solid var(--color-border-light);
+  background: var(--color-bg-secondary);
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+.weeklyGridTimeSlot {
+  height: 60px;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  text-align: right;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  border-bottom: 1px solid #f3f4f6;
+  transform: translateY(-7px);
+}
+
+/* Narrower time column in the 769–1023px band so the 7 day columns
+   get more room when the desktop sidebar is also consuming width. */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .weeklyGridTimeColumn {
+    width: 64px;
+    min-width: 64px;
+  }
+}
+
+@media (max-width: 768px) {
+  .weeklyGridTimeColumn {
+    width: 64px;
+    min-width: 64px;
+  }
+}

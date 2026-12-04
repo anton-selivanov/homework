@@ -1,0 +1,166 @@
+/* Shared markdown field: one card, two views (source / preview), switched by
+   a toolbar toggle — the post editor's MarkdownEditor pattern, minus the media
+   panel. Used by the occasion editor and the errand form. */
+
+.field {
+  display: block;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+}
+
+/* Single content card: the markdown source (textarea) and the rendered
+   preview share ONE box, switched by the toolbar toggle. */
+.editorCard {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 8px 0;
+}
+
+/* The ✏️/👁️ edit/preview toggle lives in the shared `ui/SegmentedControl`
+   primitive now — its styles are in `ui/SegmentedControl.module.css`. */
+
+/* The pane both views render into — same min-height so switching views
+   doesn't resize the card. */
+.editorBody {
+  padding: 12px;
+  min-height: 200px;
+}
+
+.editorTextarea {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-primary);
+  padding: 0;
+  border: none;
+  background: transparent;
+  resize: vertical;
+}
+
+.editorTextarea:focus {
+  outline: none;
+}
+
+/* ── Rendered markdown (preview view) — block elements scoped to the pane ── */
+.editorBody h1,
+.editorBody h2,
+.editorBody h3,
+.editorBody h4,
+.editorBody h5,
+.editorBody h6 {
+  margin: 12px 0 8px 0;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.editorBody h1 {
+  font-size: 20px;
+}
+.editorBody h2 {
+  font-size: 18px;
+}
+.editorBody h3 {
+  font-size: 16px;
+}
+
+.editorBody p {
+  margin: 6px 0;
+}
+
+.editorBody ul,
+.editorBody ol {
+  margin: 6px 0;
+  padding-left: 24px;
+}
+
+.editorBody li {
+  margin: 3px 0;
+}
+
+.editorBody a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.editorBody a:hover {
+  text-decoration: underline;
+}
+
+.editorBody code {
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.editorBody pre {
+  background: #1e293b;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.editorBody pre code {
+  background: none;
+  padding: 0;
+  color: #e2e8f0;
+}
+
+.editorBody blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding: 8px 16px;
+  margin: 8px 0;
+  background: rgba(99, 102, 241, 0.05);
+  color: var(--color-text-soft);
+}
+
+.editorBody hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 12px 0;
+}
+
+.editorBody strong {
+  font-weight: 600;
+}
+
+.editorBody em {
+  font-style: italic;
+}
+
+/* Preview view with no content yet (defined after the `p` rule above so its
+   own margins win on this one paragraph). */
+
+/* Cross-reference / syntax hint below the card. */
+.hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--color-bg-tertiary);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--color-text-strong);
+}

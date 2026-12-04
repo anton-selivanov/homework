@@ -1,0 +1,125 @@
+{
+  "id": "user-guide",
+  "name": "User Guide",
+  "description": "The day-to-day use of the classroom: sign-in, the home feed, reading, finding, the calendar, practice, quizzes, reports, and settings.",
+  "data": {
+    "book": {
+      "subject": {
+        "name": "User Guide",
+        "description": "For everyone — reading, finding, practising and checking in the classroom.",
+        "color": "#37474F",
+        "orderNumber": 90
+      },
+      "authorUsername": "admin",
+      "pages": [
+        {
+          "token": "WELCOME",
+          "title": "User Guide — Welcome",
+          "body": "# Welcome to the Family Classroom\n\n> **📘 User Guide** · _page 1 of 12_\n> ← [Prev](@CONTENTS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@START@?plain=1) →\n\nThis is **not a place to *read about* schoolwork — it is a place where the family *does* the learning together.** A parent structures the material, a kid practises it on a schedule, gets checked, and keeps the streak. The site remembers, so the people do not have to.\n\nEverything here serves one loop, repeated again and again:\n\n```mermaid\nflowchart LR\n  A[Teach] --> B[Structure]\n  B --> C[Schedule]\n  C --> D[Practise]\n  D --> E[Check]\n  E -. compounds over time .-> A\n```\n\n**What is in this guide**\n\n- **Reading** — the core content surface → [Reading](@READ@)\n- **Finding** — search and favourites → [Finding](@FIND@)\n- **The calendar** — occasions put learning in time → [The calendar](@SCHEDULE@)\n- **Practice** — errands turn material into SIMPLE / QUIZ / HABIT work → [Practice](@PRACTICE@)\n- **Quizzes** — reusable pools that test and score → [Quizzes & scoring](@QUIZZES@)\n- **Reports & proofs** — the feedback loop → [Reports & proofs](@REPORTS@)\n- **Settings** — your personal view → [Your settings](@SETTINGS@)\n\nNew here? [Sign in](@START@) first, then open the [table of contents](@CONTENTS@). Creating anything is optional — read and browse freely.\n\n> **📘 User Guide** · _page 1 of 12_\n> ← [Prev](@CONTENTS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@START@?plain=1) →"
+        },
+        {
+          "token": "START",
+          "title": "User Guide — Getting Started",
+          "body": "# Getting Started\n\n> **📘 User Guide** · _page 2 of 12_\n> ← [Prev](@WELCOME@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@ROLES@?plain=1) →\n\nEveryone signs in with an account. Enter your username and password on the sign-in page:\n\n@media:login@\n\nOnce signed in, you land on your **home feed** — the material filed under the subjects you can see, newest first, with the subject filter on the left:\n\n@media:home@\n\n**Your home screen**\n\n- **The sidebar (left)** — jump to Posts, Favourites, the Calendar, Search and Settings; editors and admins see more (Errands, Quizzes, Admin).\n- **The subject filter** — narrow the feed to one subject, or show all.\n- **The cards** — each post is one card: title, subject and a short preview. Open one to read it.\n- **The search box** — one box across posts, occasions and errands.\n\nOn a phone the sidebar becomes a top bar and a bottom tab bar — the same screens, sized for a smaller display.\n\n> **📘 User Guide** · _page 2 of 12_\n> ← [Prev](@WELCOME@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@ROLES@?plain=1) →"
+        },
+        {
+          "token": "ROLES",
+          "title": "User Guide — Roles & Permissions",
+          "body": "# Roles & Permissions\n\n> **📘 User Guide** · _page 3 of 12_\n> ← [Prev](@START@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@READ@?plain=1) →\n\nEvery account has one of three roles, and a higher role *includes* everything the lower one can do — so it is simple to reason about who can see and do what.\n\n```mermaid\nflowchart TB\n  subgraph A [ADMIN]\n    subgraph E [EDITOR]\n      R[READER]\n    end\n  end\n```\n\n| Role | Can … |\n| --- | --- |\n| **READER** | View content and *practise* — read posts, browse the calendar, take quizzes, tick habits, complete checklists. |\n| **EDITOR** | Everything a READER can do, plus create and edit posts, subjects, occasions, errands and quiz pools. |\n| **ADMIN** | Everything an EDITOR can do, plus manage user accounts, review the audit log, and run or drop seeders. |\n\n**Who sees what**\n\n- Content is filed under **subjects**; a READER only sees the subjects they are allowed to see.\n- A **parent** account sees *all* family content, including material filed under a child’s subjects.\n- The **errand and quiz-pool** screens are staff-only (EDITOR+); a READER does the work but does not manage the ticket.\n\nYour role is set by an ADMIN (see the **Admin guide**) — you cannot change your own role from the app.\n\n> **📘 User Guide** · _page 3 of 12_\n> ← [Prev](@START@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@READ@?plain=1) →"
+        },
+        {
+          "token": "READ",
+          "title": "User Guide — Reading",
+          "body": "# Reading: Posts & Comments\n\n> **📘 User Guide** · _page 4 of 12_\n> ← [Prev](@ROLES@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@FIND@?plain=1) →\n\nA **post** is a unit of material — a lesson, an explanation, an announcement. Posts are markdown, so they can mix text, lists, tables and links, carry media, and hold a comment thread:\n\n@media:post@\n\n**What you can use in a post**\n\n- **Markdown** — headings, *emphasis*, code, links, lists, GFM tables and task lists.\n- **Media** — an image, a PDF, a video or audio, shown where it is placed.\n- **Cross-links** — links to another post, errand or occasion, rendered as in-app links, not dead URLs.\n- **Diagrams** — a fenced mermaid or plantuml block renders as a diagram (like the ones on these pages).\n\n**Comments**\n\nA comment is a short post linked to its parent. Start it with a [Re](/posts/…) reference and the app threads it under that post — a thread turns a post into a conversation instead of a wall of text. Any signed-in user can comment on a post they can see.\n\n**Reading well** — one idea per post; use the [calendar](@SCHEDULE@) to see *when* related material is due; if a post needs to be *done*, that is an [errand](@PRACTICE@).\n\n> **📘 User Guide** · _page 4 of 12_\n> ← [Prev](@ROLES@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@FIND@?plain=1) →"
+        },
+        {
+          "token": "FIND",
+          "title": "User Guide — Finding things",
+          "body": "# Finding Things\n\n> **📘 User Guide** · _page 5 of 12_\n> ← [Prev](@READ@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@SCHEDULE@?plain=1) →\n\nWhen the feed gets long, two tools keep you oriented: **search** and **favourites**.\n\n**Search** — one box across three kinds of content:\n\n- **Posts** — match on title and body.\n- **Occasions** — match on title and description.\n- **Errands** — staff only (a READER will not see errand results).\n\nType in the search box on any page and the results group by kind, so it is easy to tell a lesson from a deadline from a task.\n\n**Favourites** — star the things you keep coming back to. Your starred posts, occasions and errands show up together, in the order you starred them:\n\n@media:favorites@\n\nStar a post, occasion or errand from its card and it lands on your Favourites page. Favourites are personal to you — one person’s stars never change what another sees.\n\n> **📘 User Guide** · _page 5 of 12_\n> ← [Prev](@READ@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@SCHEDULE@?plain=1) →"
+        },
+        {
+          "token": "SCHEDULE",
+          "title": "User Guide — The calendar",
+          "body": "# The Calendar: Occasions\n\n> **📘 User Guide** · _page 6 of 12_\n> ← [Prev](@FIND@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@PRACTICE@?plain=1) →\n\nA post is *what*; an **occasion** is *when*. An occasion is a calendar event — a test, a club meeting, a reading deadline — that gives the learning a moment so it is followed instead of merely available:\n\n@media:schedule@\n\n**What an occasion carries**\n\n- **A window** — a start and an end: a specific time, or an all-day span.\n- **A subject and a colour** — it inherits its subject’s colour when linked, so the week reads at a glance.\n- **A location** and a markdown description, if needed.\n- **Recurrence** — for the things that happen every week.\n\n**Why it matters**\n\nPut the *Fractions* post, the *Fractions quiz* errand, and the *Maths test* occasion on the same week, and scattered material becomes a plan. The week, month and year views are where a week comes into focus.\n\n> **📘 User Guide** · _page 6 of 12_\n> ← [Prev](@FIND@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@PRACTICE@?plain=1) →"
+        },
+        {
+          "token": "PRACTICE",
+          "title": "User Guide — Practice",
+          "body": "# Practice: Errands\n\n> **📘 User Guide** · _page 7 of 12_\n> ← [Prev](@SCHEDULE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@QUIZZES@?plain=1) →\n\nAn **errand** is a ticket: *what to do, by whom, by when*. It is how the app turns material into practice, and it comes in three shapes matched to the kind of learning:\n\n| Kind | Use it when … | How it is checked |\n| --- | --- | --- |\n| **SIMPLE** | There is a handful of concrete steps | A checklist — tick each item; optionally attach a *proof*. |\n| **QUIZ** | You want to *test* recall | Drawn from a question pool and auto-graded. |\n| **HABIT** | It should happen *repeatedly* | Ticked each day; the app tracks the streak. |\n\nA QUIZ errand, with its live report that refreshes as the work changes:\n\n@media:errand-quiz@\n\n**Common to all three** — a **due date** and an **assignee** (the person doing it), and an **auto-report**: a living post the app keeps current so the state is always visible → [Reports & proofs](@REPORTS@).\n\nPick the kind by the shape of the goal: a list → SIMPLE, a test → QUIZ, a routine → HABIT. (Staff set the ticket up — see the **Admin guide**.)\n\n> **📘 User Guide** · _page 7 of 12_\n> ← [Prev](@SCHEDULE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@QUIZZES@?plain=1) →"
+        },
+        {
+          "token": "QUIZZES",
+          "title": "User Guide — Quizzes & scoring",
+          "body": "# Quizzes & Scoring\n\n> **📘 User Guide** · _page 8 of 12_\n> ← [Prev](@PRACTICE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@REPORTS@?plain=1) →\n\nA **question pool** is a durable, reusable bank of questions. A **quiz errand** points at a pool and asks someone to take it — the app grades it and records the score. Write the questions once; reuse them across errands and terms:\n\n@media:quiz-list@\n\n**How a quiz works for the taker**\n\n1. A **QUIZ** errand assigns the pool to you, with a due date.\n2. You answer the questions — each has a type and a defined correct answer.\n3. The app **grades automatically** and shows your score (0–1, out of the total).\n4. The errand’s **auto-report** reflects your latest attempt → [Reports & proofs](@REPORTS@).\n\n**Question types** — each carries its answer key as scored items plus a strategy that combines them into a score:\n\n- **TEXT** — free-form, matched against keywords.\n- **CHOICE** — pick the right option(s).\n- **ORDER** — put the items in the correct sequence.\n- **MATCH** — pair each item with its partner.\n- **SORT** — place each card into its correct area.\n\nBecause pools are separate from the errand, the same questions can back many quizzes — a pool is changed once and every quiz using it improves. (Building and editing pools is an EDITOR+ task — see the **Admin guide**.)\n\n> **📘 User Guide** · _page 8 of 12_\n> ← [Prev](@PRACTICE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@REPORTS@?plain=1) →"
+        },
+        {
+          "token": "REPORTS",
+          "title": "User Guide — Reports & proofs",
+          "body": "# Reports & Proofs\n\n> **📘 User Guide** · _page 9 of 12_\n> ← [Prev](@QUIZZES@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@SETTINGS@?plain=1) →\n\nEvery errand keeps a **report** — a living post the app writes and refreshes as the work changes, so the current state is always visible at a glance. A HABIT errand, showing its streak and recent ticks:\n\n@media:errand-habit@\n\n**The auto-report**\n\n- For a **SIMPLE** errand: the checklist and what is done.\n- For a **QUIZ**: the latest attempt and its score.\n- For a **HABIT**: the current streak and recent ticks.\n\nIt is a *post* (pinned to its errand by a hidden machine marker), so it appears in the feed and can be commented on — but it is owned by the system, not a person.\n\n**Proofs**\n\nA **proof** is hand-written evidence for a task — a post, often with a photo, linked as the answer. For a HABIT a proof is the tick you attach to a day; for a SIMPLE task it is the artefact that shows it was done. Proofs turn “I did it” into “here is the evidence.”\n\n> **📘 User Guide** · _page 9 of 12_\n> ← [Prev](@QUIZZES@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@SETTINGS@?plain=1) →"
+        },
+        {
+          "token": "SETTINGS",
+          "title": "User Guide — Your settings",
+          "body": "# Your Settings\n\n> **📘 User Guide** · _page 10 of 12_\n> ← [Prev](@REPORTS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@HELP@?plain=1) →\n\nSettings are personal to you and only change what *you* see. Every role has them:\n\n@media:settings@\n\n- **Default subject filter** — start on a particular subject instead of *All*.\n- **Posts layout** — the number of columns the home feed uses on wide screens.\n- **Favourites** — your starred items, which show up first in the feed and on the [Favourites page](@FIND@).\n\nSettings never affect other people: they are your view of the same shared classroom, not a change to the classroom itself.\n\n> **📘 User Guide** · _page 10 of 12_\n> ← [Prev](@REPORTS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@HELP@?plain=1) →"
+        },
+        {
+          "token": "HELP",
+          "title": "User Guide — Tips & troubleshooting",
+          "body": "# Tips & Troubleshooting\n\n> **📘 User Guide** · _page 11 of 12_\n> ← [Prev](@SETTINGS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@CONTENTS@?plain=1) →\n\nA quick reference for the questions that come up most often.\n\n**“I do not see a post / subject / errand.”**\n- You are probably a READER and it is filed under a subject you are not allowed to see, or it is staff-only. Ask an ADMIN to check your role and the subject’s visibility.\n\n**“I want to create content but the button is missing.”**\n- Creating posts, occasions, errands and quiz pools needs EDITOR or above. Your role is set on the users page (see the **Admin guide**).\n\n**“I forgot my password.”**\n- An ADMIN can set a new one for you (see the **Admin guide**).\n\n**“How do I prove a task is done?”**\n- Attach a **proof** — a post, often with a photo — to the [errand](@PRACTICE@). It is linked to the task and shows up in its report.\n\n**“I want to test what was learned.”**\n- Point a QUIZ errand at a [question pool](@QUIZZES@); the app grades it and records the score.\n\n**“We are setting this up fresh.”**\n- An ADMIN can run the Example classroom seeder (see the **Admin guide**) for a ready-made family and content, then build on it or drop it.\n\n**“Something looks wrong / I want it changed.”**\n- Ask an ADMIN — they can check the audit log for who changed what and when.\n\nThat is the whole system: **teach, structure, schedule, practise, check, repeat.**\n\n> **📘 User Guide** · _page 11 of 12_\n> ← [Prev](@SETTINGS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@CONTENTS@?plain=1) →"
+        },
+        {
+          "token": "CONTENTS",
+          "title": "User Guide — Table of Contents",
+          "body": "# Table of Contents\n\n> **📘 User Guide** · _page 12 of 12_\n> ← [Prev](@HELP@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@WELCOME@?plain=1) →\n\nThe whole guide, in the order to read it:\n\n1. **[Welcome](@WELCOME@)** — what the classroom is and the loop it runs.\n2. **[Getting Started](@START@)** — sign in and your home feed.\n3. **[Roles & Permissions](@ROLES@)** — who can do what, and what each role sees.\n4. **[Reading: posts & comments](@READ@)** — the core content surface.\n5. **[Finding things](@FIND@)** — search and favourites.\n6. **[The calendar: occasions](@SCHEDULE@)** — putting learning in time.\n7. **[Practice: errands](@PRACTICE@)** — SIMPLE, QUIZ and HABIT work.\n8. **[Quizzes & scoring](@QUIZZES@)** — pools, question types and grades.\n9. **[Reports & proofs](@REPORTS@)** — the feedback loop.\n10. **[Your settings](@SETTINGS@)** — the personal view.\n11. **[Tips & troubleshooting](@HELP@)** — when something looks wrong.\n\nStart at the [welcome page](@WELCOME@) if this is your first time. Managing the classroom (subjects, writing, users, audit, seeders) is covered in the **Admin guide**.\n\n> **📘 User Guide** · _page 12 of 12_\n> ← [Prev](@HELP@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@WELCOME@?plain=1) →"
+        }
+      ]
+    },
+    "media": [
+      {
+        "token": "login",
+        "file": "media/login.png",
+        "alt": "The sign-in page"
+      },
+      {
+        "token": "home",
+        "file": "media/reader__home.png",
+        "alt": "The home feed: subject filter on the left, post cards in the middle"
+      },
+      {
+        "token": "post",
+        "file": "media/reader__post.png",
+        "alt": "A post page rendering markdown content"
+      },
+      {
+        "token": "favorites",
+        "file": "media/reader__favorites.png",
+        "alt": "Your favourites (starred items) page"
+      },
+      {
+        "token": "schedule",
+        "file": "media/reader__schedule.png",
+        "alt": "The calendar week view"
+      },
+      {
+        "token": "errand-quiz",
+        "file": "media/editor__errand-quiz.png",
+        "alt": "A QUIZ errand with its live report"
+      },
+      {
+        "token": "quiz-list",
+        "file": "media/editor__quiz-list.png",
+        "alt": "The question pools (quiz) list"
+      },
+      {
+        "token": "errand-habit",
+        "file": "media/editor__errand-habit.png",
+        "alt": "A HABIT errand with its current streak"
+      },
+      {
+        "token": "settings",
+        "file": "media/reader__settings.png",
+        "alt": "The personal settings page"
+      }
+    ]
+  }
+}

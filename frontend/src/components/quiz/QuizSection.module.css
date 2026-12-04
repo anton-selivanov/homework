@@ -1,0 +1,75 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.current {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--color-text-primary);
+}
+
+.count {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.none {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.emptyRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.select {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 12px;
+  height: var(--control-height);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--color-bg-primary);
+  /* Reset the native <select> widget so the border/corners match the app's
+     bordered-control idiom; draw our own chevron (same as the other forms). */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 36px; /* room for the chevron */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+/* The "Link quiz" action renders through `ui/SubmitButton` → `ui/Button`
+   (tone `primary`) — the canonical CTA look, styled in ui/Button.module.css. */
+
+/* Right-aligns the action cluster (🧩 manage, ✏️ edit, ⤢ fullscreen, 🚀 submit). */
+.actionsEnd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ⤢ is a thin text glyph (unlike the emoji icons), so render it at the emoji
+   size so this button reads like the other icon buttons. */
+.fsIcon {
+  font-size: 28px;
+  line-height: 1;
+}

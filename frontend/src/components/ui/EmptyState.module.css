@@ -1,0 +1,43 @@
+/* The shared empty / not-found block (the "no items yet" + "that item is
+   gone" twins of `ResourceState`). Centred glyph + message + optional
+   action; one look for both across the whole app. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* The roomier "that item is gone" look for detail / edit pages — the former
+   `NotFoundState`, now `EmptyState variant="notFound"`. */
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.notFound p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.action {
+  margin-top: 2px;
+}

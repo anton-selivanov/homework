@@ -1,0 +1,66 @@
+/* Shared search field (see SearchField.tsx). Same labelled-field look as the
+   `Field` shell + `TextField`'s `.control` (label / hint / control), plus the
+   search-box affordance: a leading 🔍 icon and the extra left padding it needs. */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+/* Positions the icon over the input's left edge. */
+.controlWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  position: absolute;
+  left: 12px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--color-text-muted, #94a3b8);
+  pointer-events: none;
+}
+
+/* Identical to `Field`'s `.control` except for the extra left padding the icon
+   needs (34px = 12px icon gap + 15px glyph + a little breathing room). */
+.control {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px 10px 34px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.control:disabled {
+  color: var(--color-text-muted);
+  background: var(--color-bg-tertiary);
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}

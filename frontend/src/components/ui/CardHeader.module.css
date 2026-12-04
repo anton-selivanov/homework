@@ -1,0 +1,37 @@
+/* The shared list-card header row (see CardHeader.tsx): the `<h3>` title, an
+   optional subject pill, and an optional right-hand action cluster — the row
+   PostCard / ErrandList / QuizList used to each hand-roll with their own
+   `.cardHeader` / `.cardTitle` blocks, so the look now lives in one place. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  /* Let the title shrink and wrap instead of pushing the pill / actions
+     (flex: 0 0 auto) off the right edge on narrow viewports. */
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.subject {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}

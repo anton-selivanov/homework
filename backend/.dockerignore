@@ -1,0 +1,12 @@
+# Keep the Docker build context lean and secret-free
+target/
+uploads/
+.env
+*.md
+*.log
+.DS_Store
+._*
+src/test/
+config/
+**/*.test.*
+**/*.spec.*

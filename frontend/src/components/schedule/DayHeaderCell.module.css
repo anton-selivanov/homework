@@ -1,0 +1,65 @@
+.weeklyGridTopHeader {
+  display: flex;
+  border-bottom: 2px solid var(--color-border-light);
+  background: var(--color-bg-secondary);
+}
+
+.weeklyGridCornerCell {
+  width: 80px;
+  min-width: 80px;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--color-border-light);
+}
+
+.weeklyGridDayHeader {
+  flex: 1;
+  padding: 10px 8px;
+  text-align: center;
+  border-right: 1px solid var(--color-border-light);
+  transition: background 0.15s;
+  cursor: pointer;
+  /* Keep in sync with DayColumn min-width so header cells don't misalign. */
+  min-width: 70px;
+}
+
+.weeklyGridDayHeader:hover {
+  background: #eef2ff;
+}
+
+.weeklyGridDayHeader.today {
+  background: #dbeafe;
+}
+
+.weeklyGridDayName {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.weeklyGridDayNumber {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 2px;
+}
+
+.weeklyGridDayHeader.today .weeklyGridDayNumber {
+  background: #3b82f6;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,27 @@
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom) + 16px);
+  z-index: 800;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(11, 94, 215, 0.4);
+}
+
+.fab:active {
+  background: var(--color-primary-hover);
+  transform: scale(0.92);
+}
+
+.icon {
+  font-size: 24px;
+  line-height: 1;
+}

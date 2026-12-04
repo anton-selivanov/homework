@@ -1,0 +1,207 @@
+/* CommentSection — the lightweight comments block on detail pages. */
+.section {
+  margin-top: 32px;
+  border-top: 2px solid var(--color-border-light);
+  padding-top: 20px;
+}
+
+/* The section heading row lives in the shared `ui/SectionHeader`; this file
+   keeps only the comment-specific pieces (the full-editor link, …). */
+.fullEditorLink {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fullEditorLink:hover {
+  text-decoration: underline;
+  color: var(--color-primary);
+}
+
+/* The list of existing comment threads */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* A thread: one top-level comment + its reply tree */
+.thread {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The reply container: vertical connector line on the left */
+.replies {
+  margin-left: 16px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line-color, #94a3b8);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* A single reply item within the .replies container */
+.replyItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.commentCard {
+  background: transparent;
+  border: 1px solid #d1d9e0;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.commentCard:hover .headerActions,
+.replyCard:hover .headerActions {
+  opacity: 1;
+}
+
+.commentHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+}
+
+.reLink {
+  font-size: 11px;
+  color: var(--color-primary, #3b82f6);
+  background: rgba(59, 130, 246, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.commentBody {
+  color: var(--color-text-strong);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 8px;
+  word-wrap: break-word;
+}
+
+.commentBody p {
+  margin: 0 0 6px 0;
+}
+
+.commentBody p:last-child {
+  margin-bottom: 0;
+}
+
+.commentMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.replyCount {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.commentFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.commentFooter .replyBtn {
+  margin-left: auto;
+}
+.headerActions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.headerActions a:hover,
+.headerActions button:hover {
+  background: var(--color-bg-secondary, #f0f0f0);
+  border-radius: 4px;
+}
+.headerActions a,
+.headerActions button {
+  margin: 0;
+  padding: 0 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1;
+  height: 24px;
+  min-width: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.editBtn:hover {
+  opacity: 1;
+}
+
+/* Reply-to-comment card (sits inside .replies which provides the connector line) */
+.replyCard {
+  background: transparent;
+  border: 1px solid #d1d9e0;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.replyIndicator {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.replyLink {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.replyLink:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* The "↩ Reply" / "Cancel" control renders through the shared `ui/Button`
+   (ghost/sm); only the layout — push it to the right of the comment footer — is
+   local (see `.commentFooter .replyBtn` above). */
+
+.replyForm {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* The lightweight inline comment form (EDITOR+ only) */
+.form {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.formError {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 8px;
+}

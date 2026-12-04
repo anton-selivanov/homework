@@ -1,0 +1,46 @@
+/* Errand info bar — due date + progress + report link.
+   Moved from pages/ErrandDetail.module.css (previously also copied verbatim
+   into SealedErrandView.module.css); both surfaces now render this component. */
+
+.infoBar {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.dueDate {
+  font-size: 14px;
+  color: var(--color-text-strong);
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progressBar {
+  flex: 1;
+  min-width: 120px;
+  height: 8px;
+  background: var(--color-border-light);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* The "⚡ Report" link renders through the shared `ui/ReportLink` — the indigo
+   pill look lives in one place (ui/ReportLink.module.css). */

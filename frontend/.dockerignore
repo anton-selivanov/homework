@@ -1,0 +1,17 @@
+# Keep the Docker build context lean and secret-free
+node_modules/
+dist/
+.env
+*.md
+*.log
+.DS_Store
+._*
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+eslint.config.js
+.prettierrc*
+.eslintrc*
+ARCHITECTURE.md
+README.md

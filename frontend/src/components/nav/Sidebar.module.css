@@ -1,0 +1,311 @@
+.sidebar {
+  width: max-content;
+  min-width: fit-content;
+  height: 100vh;
+  background: linear-gradient(180deg, #1e40af 0%, #1d4ed8 100%);
+  color: var(--color-text-inverse);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+  position: fixed;
+  left: 0;
+  right: auto;
+  top: 0;
+  bottom: auto;
+  z-index: 1000;
+  transition:
+    width 0.3s ease,
+    left 0.3s ease;
+}
+
+/* When narrow, the sidebar shrinks but stays anchored at left: 0 */
+.sidebar.narrow {
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  left: 0;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 12px 12px 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  min-height: 56px;
+  gap: 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.brand:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.brandNarrow {
+  justify-content: center;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-text-inverse);
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.toggleBtn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.toggleBtn:hover {
+  color: var(--color-text-inverse);
+  transform: scale(1.1);
+}
+
+/* Navigation */
+.nav {
+  flex: 1;
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  min-height: 52px;
+}
+
+.navItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-inverse);
+}
+
+.navItem.active {
+  background: #3b82f6;
+  color: var(--color-text-inverse);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+/* The footer's Logout <button> reuses .navItem (designed for anchors) — reset
+   the app's global button styles so it matches the anchor items exactly. */
+.footer > button.navItem {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.label.hidden {
+  display: none;
+}
+
+/* Footer */
+.footer {
+  padding: 16px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.footerNarrow {
+  align-items: center;
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.userRole {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.roleWide {
+  width: auto;
+  height: auto;
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.roleNarrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  padding: 0;
+  text-align: center;
+  line-height: 32px;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  text-align: center;
+}
+
+.username {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text-inverse);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Narrow mode adjustments */
+.sidebar.narrow .navItem {
+  padding: 12px 0;
+  min-height: 48px;
+}
+
+.sidebar.narrow .navItem .label {
+  display: none;
+}
+
+/* Narrow-mode hints use the native `title` attribute on each control (the
+   same single-tooltip convention as the rest of the app) — no custom
+   tooltip markup, so hovering shows exactly one balloon. */
+
+.sidebar.narrow .user {
+  flex-direction: column;
+  padding: 8px;
+  gap: 4px;
+}
+
+.sidebar.narrow .userInfo {
+  display: none;
+}
+
+/* Ensure footer buttons and toggle are centered in narrow mode */
+.sidebar.narrow .footer {
+  align-items: center;
+}
+
+.sidebar.narrow .footer > button {
+  justify-content: center;
+  align-items: center;
+}
+
+.sidebar.narrow .toggleBtn {
+  margin: 0 auto;
+}
+
+/* Scrollbar styling */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,72 @@
+/* The shared "create" icon button (glyph + blue "+" badge).
+   Base style lifted from the per-page `.createBtn` blocks (PostsControlPanel
+   was the most complete); it is the single source of truth now. */
+.btn {
+  padding: 4px 8px;
+  margin: 0; /* self-sufficient against the leaked Login.module.css `button { margin-top }` */
+  background: none;
+  border: none;
+  border-radius: 6px;
+  /* The global `button` default is white-on-blue — set a dark color for the glyph. */
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: background 0.2s;
+  width: fit-content; /* also overrides the leaked global `button { width }` */
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* The glyph + a small blue "+" badge (the "new X" affordance). */
+.icon {
+  position: relative;
+  display: inline-flex;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.plusBadge {
+  position: absolute;
+  right: -7px;
+  bottom: -5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 2px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The "close" (✕) state shown when a create form is already open. */
+.close {
+  display: inline-flex;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* `inverse` — dark top bars (e.g. the schedule header's gradient): a light
+   glyph and a translucent-white hover, mirroring `IconButton`'s
+   `tone="inverse"`. */
+.inverse {
+  color: var(--color-text-inverse);
+}
+
+.inverse:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

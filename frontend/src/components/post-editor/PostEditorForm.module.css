@@ -1,0 +1,50 @@
+/* Post editor form (page-hosted; no modal chrome). Title/subject field
+   styling lives here; the markdown editor + preview keep their own module
+   (MarkdownEditor.module.css). The action row renders through the canonical
+   `ui/FormActions` (secondary "Cancel" + primary Save), so this module keeps
+   only the host chrome: the top divider and the sticky mobile bar. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Title / Subject share a grid; the track count is set inline from the
+   shared layout preference (`fieldGridColumns`). Both fields now render
+   through the shared `ui/TextField` + `ui/SelectField` primitives (the
+   `Field` shell), so the label + control look is canonical. */
+.fieldGrid {
+  display: grid;
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Host chrome on the shared `ui/FormActions` row: a top divider separating
+   the actions from the form body. */
+.actions {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* Mobile: pin the Cancel/Save bar to the bottom of the page so it stays
+   reachable above the soft keyboard, and make both buttons full-width and
+   tappable (>= 44px). The row layout itself (flex, gap, alignment) is the
+   canonical `ui/FormActions.module.css`. */
+@media (max-width: 768px) {
+  .actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--color-bg-primary);
+    border-top: 1px solid var(--color-border);
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    margin-top: 16px;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .actions > button {
+    width: 100%;
+    min-height: var(--tap-target);
+  }
+}

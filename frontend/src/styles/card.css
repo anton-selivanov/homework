@@ -1,0 +1,15 @@
+/* The shared card shell — the generic "white box with border, corners and a
+   soft shadow" that pages previously re-declared in their own modules
+   (Admin, Settings, PostNew, QuizList, OccasionForm, ...).
+   Loaded GLOBALLY via index.css (after tokens.css, before every CSS module),
+   so a local `.card` module class always wins the cascade when it overrides a
+   property — consumers just add `ui-card` alongside their own `styles.card`.
+   Cards with a bespoke shell (PostCard's tap affordance, the search card's
+   left accent border, the Login card's modal shadow) don't use this class. */
+.ui-card {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}

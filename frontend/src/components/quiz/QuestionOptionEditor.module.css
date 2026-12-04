@@ -1,0 +1,93 @@
+/* The option/item/pair field — moved out of `pages/QuizQuestionEdit.module.css`
+   with the `QuestionOptionEditor` component (the page keeps only its chrome:
+   `.container`, `.form`, `.fieldGrid`). */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.input {
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Single-line controls use the standard control height (--control-height):
+   native <input> reports a different intrinsic height per browser, so pin one
+   explicit height — the same rule as `ErrandForm`. */
+.input,
+.scoreInput {
+  height: var(--control-height);
+}
+
+.input:focus,
+.scoreInput:focus {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.optionRow .input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.optionRow .scoreInput {
+  flex: 0 0 auto;
+  width: 72px;
+}
+
+.scoreInput {
+  width: 100%;
+  padding: 10px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.orderPos {
+  min-width: 18px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* The "+ Option / + Item / + Pair" add control renders through `ui/Button`
+   (`sm` size) so it shares the app's canonical CTA look; only the flex-row
+   layout (don't stretch) is local. */
+.addOption {
+  flex: 0 0 auto;
+  width: fit-content;
+  max-width: 100%;
+}

@@ -1,0 +1,19 @@
+/* The "open the report post" pill — the indigo link used across the errand
+   surfaces (info bar, the habit "completed" row, the sealed view). One look +
+   one place for the app's auto-generated-report deep link (previously an
+   identical `.reportLink` in ErrandInfoBar / HabitSection / SealedErrandView). */
+.reportLink {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.reportLink:hover {
+  background: #e0e7ff;
+  color: #3730a3;
+}

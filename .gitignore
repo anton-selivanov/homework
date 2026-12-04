@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+deploy-remotely.config
+backups/
+
+# OS / IDE clutter (repo-wide; frontend/.gitignore already covered its own tree)
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.local
+
+# Local-only personal tooling (not part of the public repo)
+deploy-remotely.sh
+reset-users.sh
+
+# Runtime seeder store — provisioned from the classpath on first boot
+# (data/seed-packages/public and data/seed-packages/private)
+backend/data/
+
+# Private seeders (real accounts + password hashes) — kept out of the shared repo;
+# public seeders live in seed/public/ and ARE committed.
+backend/src/main/resources/seed/private/
+# Local AI/IDE tooling config (personal, not part of the shared repo)
+.clineignore

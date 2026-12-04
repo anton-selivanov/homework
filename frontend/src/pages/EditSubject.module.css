@@ -1,0 +1,23 @@
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Page header — the shared `PageHeader` (center layout) + Save/Delete actions. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* The Name / Description / Color fields now use the shared `ui/` primitives
+   (`TextField`, `TextAreaField`, `Field`) — one look for the whole app. */
+
+/* Icon buttons (💾 save / 🗑️ delete) now use the shared components/ui/IconButton. */

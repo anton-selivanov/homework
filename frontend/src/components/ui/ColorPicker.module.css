@@ -1,0 +1,58 @@
+.colorPicker {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.colorOption {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+  position: relative;
+}
+
+.colorOption:hover {
+  transform: scale(1.15);
+}
+
+.colorOption.selected {
+  box-shadow:
+    0 0 0 2px white,
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  transform: scale(1.2);
+}
+
+.colorOption.selected:hover {
+  transform: scale(1.25);
+}
+
+.checkmarkSvg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Mobile: keep all swatches on a single row on narrow screens. */
+@media (max-width: 768px) {
+  .colorPicker {
+    gap: 8px;
+  }
+
+  .colorOption {
+    width: 36px;
+    height: 36px;
+  }
+}

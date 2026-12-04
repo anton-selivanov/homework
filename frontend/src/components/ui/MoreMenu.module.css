@@ -1,0 +1,142 @@
+/* "⋯" more-menu: a quiet trigger button + a small popover of actions.
+   Replaces a row of always-visible icon buttons so a list reads as content
+   first, actions second. `position: relative` is required — it is the anchor
+   the absolutely-positioned `.menu` (below) measures `top`/`right` against. */
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The trigger: one small, muted dot button. Deliberately low-key (grey, small)
+   so it recedes against the content and doesn't "offer" to change things, but
+   stays discoverable + a comfortable tap target. */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 18px;
+  line-height: 1;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.trigger:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-strong);
+}
+
+.trigger:active {
+  transform: scale(0.95);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* Keep the ellipsis glyph on one clean line (no wrapping / clipping). */
+.triggerIcon {
+  display: inline-flex;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+/* The popover, anchored just below the trigger and right-aligned to it.
+   Positioned (not in-flow), so it overflows the 32px wrapper to the left and
+   floats above sibling cards (`.root` is relative but has no z-index, so this
+   z-index competes in the page stacking context — above normal-flow cards). */
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: var(--z-sidebar);
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: moreMenuIn 0.12s ease;
+}
+
+@keyframes moreMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* A menu choice: icon + label, full-width, with a hover wash. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  color: var(--color-text-strong);
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.item:hover {
+  background: var(--color-bg-tertiary);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.itemIcon {
+  flex: 0 0 auto;
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.itemLabel {
+  flex: 1;
+}
+
+/* Destructive choice (e.g. Delete) — danger text + a red hover wash, so it is
+   clearly the "careful" action without being a loud red button at rest. */
+.itemDestructive {
+  color: var(--color-danger);
+}
+
+.itemDestructive:hover {
+  background: var(--color-danger-bg);
+}
+
+/* Touch: comfortable (>= 44px) targets for the trigger + each choice. */
+@media (max-width: 768px) {
+  .trigger {
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+  }
+
+  .item {
+    min-height: var(--tap-target);
+  }
+}

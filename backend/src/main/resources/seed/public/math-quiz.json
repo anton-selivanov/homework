@@ -1,0 +1,18 @@
+{
+  "id": "math-quiz",
+  "name": "Math quiz",
+  "description": "The math question pool — a reusable bank QUIZ errands can point at. Find-or-create by title.",
+  "data": {
+    "quizzes": [
+      {
+        "title": "Math Fundamentals Bank",
+        "shuffle": true,
+        "questions": [
+          { "prompt": "Solve for x: 2x + 5 = 15", "type": "TEXT", "scorerStrategy": "PARTIAL_CREDIT", "options": [ { "text": "5", "score": 1 }, { "text": "10", "score": 0 }, { "text": "7.5", "score": 0.5 } ] },
+          { "prompt": "What is the value of 7 x 8?", "type": "CHOICE", "scorerStrategy": "ALL_OR_NOTHING", "options": [ { "text": "54", "score": 0 }, { "text": "56", "score": 1 }, { "text": "64", "score": 0 }, { "text": "72", "score": 0 } ] },
+          { "prompt": "What is the area of a circle with radius 3?", "type": "TEXT", "scorerStrategy": "PARTIAL_CREDIT", "options": [ { "text": "9pi", "score": 1 }, { "text": "6pi", "score": 0 }, { "text": "3pi", "score": 0.5 } ] }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+/* The shared comment / reply composer (see CommentComposer.tsx) — one textarea
+   plus one "Clear / submit" action row, previously copy-pasted in
+   CommentSection (new comment) and CommentThread (reply). */
+.composer {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The comment / reply textarea — one look for both surfaces. `.compact` is a
+   size-only override layered on top for the smaller reply card. */
+.textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+  resize: vertical;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.compact {
+  min-height: 50px;
+  padding: 8px;
+  font-size: 13px;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+/* The right-aligned "Clear / submit" action row (the two `IconButton`s). */
+.actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.actions button {
+  display: inline-flex;
+  flex-shrink: 0;
+}

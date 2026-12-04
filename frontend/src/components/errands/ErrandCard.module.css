@@ -1,0 +1,86 @@
+/* The errand list card (the `/errands` card inside `pages/ErrandList.tsx`). */
+
+.card {
+  display: block;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: var(--color-bg-primary);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: #94a3b8;
+}
+
+/* Archived card: dimmed so it reads as "not active", while staying clickable
+   (the whole card is a Link to the detail page). */
+.cardArchived {
+  background: #f8fafc;
+  border-style: dashed;
+}
+
+/* The card header row (title + subject pill + 🗄️/♻️ archive action) renders
+   through the shared `ui/CardHeader` (ui/CardHeader.module.css); the archive
+   toggle is the shared `ui/IconButton` (ui/IconButton.module.css). This module
+   keeps only the archived-card title dimming (applied to the shared `<h3>`
+   via `CardHeader`'s `titleClassName`). */
+.cardArchived .cardTitle {
+  color: #94a3b8;
+}
+
+.subjectBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The progress bar sits above the description, so it owns the gap. */
+.description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-soft);
+  line-height: 1.5;
+}
+
+/* The card footer (Due / Kind) renders through the shared `ui/MetaRow`
+   (compact + spread) — the hairline + muted look lives in one place. */
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Sits between the header and the description — it owns that gap. */
+  margin-bottom: 12px;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  transition: width 0.3s ease;
+}
+
+.progressLabel {
+  font-size: 0.78rem;
+  color: #64748b;
+  white-space: nowrap;
+}

@@ -1,0 +1,10 @@
+/* The infinite-scroll sentinel: a thin strip below the list. It must have a
+   non-zero box (the observer needs a renderable element); the optional
+   children (a spinner) are centered in it. */
+.sentinel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4px;
+  padding: 10px 0;
+}

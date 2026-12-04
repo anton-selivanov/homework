@@ -1,0 +1,40 @@
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Username / Nickname / Email / Role all share this grid; the track count is set
+   inline from the shared layout preference (`fieldGridColumns`) — stacked at 1
+   column, two per row (Username|Nickname, Email|Role) at 2+. */
+.fieldGrid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Password + Confirm share a grid; the track count is set inline from the
+   shared layout preference (`fieldGridColumns`) — stacked at 1 column, two
+   side-by-side at 2+ (mirrors the username/email row). */
+.pwRow {
+  display: grid;
+  gap: 10px;
+  align-items: start;
+}

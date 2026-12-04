@@ -1,0 +1,130 @@
+/* Left formatting cluster for the editor card toolbar. Wraps on narrow
+   screens; the source/preview toggle lives on the card's right side. */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+/* The shared `IconButton` renders a bare `<button>` that inherits the global
+   `button { color: white }` base and sets no color of its own — invisible on
+   the light editor card. Give every button in this toolbar a readable dark
+   text color (base + hover + active); emoji glyphs and the explicitly-coloured
+   selects are unaffected. */
+.toolbar button,
+.toolbar button:hover,
+.toolbar button:active {
+  min-height: var(--control-height-sm);
+  color: var(--color-text-strong, #374151);
+}
+
+/* Thin vertical divider between button groups. */
+.sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--color-border, #d1d5db);
+}
+
+/* Styled native <select> (Heading / Table presets) — the app's "no chrome,
+   one bordered control" idiom (see LayoutColumnsSelect). */
+.select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+}
+
+.selectEl {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  height: 100%;
+  padding: 0 22px 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary, #6b7280);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.selectEl:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-strong);
+}
+
+.select::after {
+  content: '▾';
+  position: absolute;
+  right: 7px;
+  pointer-events: none;
+  font-size: 10px;
+  color: var(--color-text-secondary, #6b7280);
+}
+
+/* `🖼 Media` toggle — distinct from the plain icon buttons because it drives a
+   state (the inline drawer) and carries a count badge. */
+.mediaBtn {
+  position: relative;
+  margin: 0;
+  padding: 4px 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--color-text-secondary, #6b7280);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.mediaBtn:hover {
+  color: var(--color-text-strong);
+}
+
+.mediaBtnActive {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--color-primary, #4f46e5);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* Comfortable touch targets on mobile. */
+@media (max-width: 768px) {
+  .select {
+    min-height: var(--tap-target);
+  }
+
+  .selectEl {
+    min-height: var(--tap-target);
+  }
+
+  .mediaBtn {
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+  }
+}

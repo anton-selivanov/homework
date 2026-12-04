@@ -1,0 +1,86 @@
+/* Shared form-field shell (see Field.tsx) + the one look for the app's
+   <input> / <select> / <textarea> controls. `Field`, `TextField`, `SelectField`
+   and `TextAreaField` all render through this module so the label, hint and
+   control styling can't drift across forms — the text/select/textarea twin of
+   `CheckboxField`. */
+
+/* One field: stacked label -> control -> hint (optional). */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0; /* let grid/flex rows shrink the field (and its control) */
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+/* Red required asterisk after the label (e.g. "Title *"). */
+.required {
+  margin-left: 3px;
+  color: var(--color-danger);
+}
+
+/* Muted inline marker after the label (e.g. "(optional)" / "(cannot change)"). */
+.aside {
+  margin-left: 3px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+/* Muted detail below the control (the Settings "how this works" idiom). */
+.hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* The control itself - one look for <input>/<select>/<textarea> everywhere. */
+.control {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.control:disabled {
+  color: var(--color-text-muted);
+  background: var(--color-bg-tertiary);
+  cursor: not-allowed;
+}
+
+/* Reset the native <select> bezel so it matches the inputs, then draw our own
+   chevron (the app idiom shared across every form). */
+.select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 36px; /* room for the chevron */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+/* Textareas grow vertically and never shrink below a comfortable height. */
+.textarea {
+  min-height: 72px;
+  line-height: 1.5;
+  resize: vertical;
+}

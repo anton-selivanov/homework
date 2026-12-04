@@ -1,0 +1,93 @@
+/* Shared 1–4 "layout columns" control: a 34px single-bordered box containing
+   a ⊞ glyph, the current number, and a chevron — the same control family as
+   the posts/errands filter selects it sits beside (see
+   PostsControlPanel.module.css .selectWrap).
+
+   The visible chrome is drawn entirely by this module (spans below); the real
+   <select> is an invisible full-size overlay (.select, opacity: 0) that owns
+   the interaction. This guarantees exactly one border in every browser —
+   whatever native frame a browser would otherwise draw on a <select> is
+   multiplied out by the opacity and can never show through. */
+.wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 10px 0 9px; /* left: glyph · right: chevron */
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: var(--color-bg-primary);
+  width: fit-content;
+  margin: 0; /* defense against the leaked global `button/label` margins */
+  cursor: pointer;
+}
+
+.glyph {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1;
+  margin-right: 8px;
+  flex: none;
+}
+
+.value {
+  font-size: 13px;
+  line-height: 1;
+  color: #1a1a2e;
+  min-width: 9px;
+  text-align: center;
+}
+
+.chevron {
+  width: 10px;
+  height: 6px;
+  margin-left: 8px;
+  flex: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+}
+
+/* The real control: a transparent full-size overlay. It receives all
+   clicks/taps (opacity never disables hit-testing), handles keyboard
+   selection, opens the native option popup, and carries the accessible
+   name/value. Kept borderless/transparent as defense in depth — with
+   opacity: 0 nothing the UA would draw can be seen anyway. */
+.select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 13px;
+  color: #1a1a2e;
+}
+
+/* The option popup is a separate native surface (not affected by the
+   select's opacity) — keep its entries legible on light/dark platforms. */
+.select option {
+  color: #1a1a2e;
+  background: var(--color-bg-primary);
+}
+
+/* Focus: keep exactly ONE border — swap its color to the accent rather than
+   adding a ring around it (a ring on top of the border reads as a double
+   border). The border turning blue is still a clear focus indicator. */
+.wrap:focus-within {
+  border-color: var(--color-primary);
+}
+
+/* Mobile: the layout is forced to 1 column below the mobile breakpoint, so
+   there is nothing to choose — hide the control (same boundary as the rest
+   of the app's mobile rules). */
+@media (max-width: 768px) {
+  .wrap {
+    display: none;
+  }
+}

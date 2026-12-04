@@ -1,0 +1,59 @@
+/* Fixed bottom tab bar for small viewports. Sits above the mobile top bar in
+   z-order below modals (1000) so a full-screen modal covers it. */
+.bottomNav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  display: flex;
+  background: var(--color-bg-primary);
+  border-top: 1px solid var(--color-border-light);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.item {
+  flex: 1;
+  min-height: var(--bottomnav-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  padding: 6px 4px;
+  transition: color 0.15s ease;
+}
+
+.item:hover {
+  color: var(--color-text-strong);
+}
+
+.item.active {
+  color: var(--color-primary);
+}
+
+.icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.logoutBtn {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.logoutBtn:active {
+  color: var(--color-text-strong);
+}

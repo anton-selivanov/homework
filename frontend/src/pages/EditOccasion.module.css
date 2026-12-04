@@ -1,0 +1,19 @@
+/* Full-page occasion editor — the page container only. The top bar renders
+   through the shared `ui/PageHeader` (`layout="center"`, styled in
+   `ui/PageHeader.module.css`); the form card + fields live in
+   `components/occasions/OccasionForm.module.css`. No modal. */
+
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Mobile: tighter margins. */
+@media (max-width: 768px) {
+  .container {
+    margin: 12px auto;
+    padding: 0 12px;
+  }
+}

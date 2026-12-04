@@ -1,0 +1,19 @@
+.weeklyGridCurrentTimeLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #ef4444;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.weeklyGridCurrentTimeDot {
+  width: 10px;
+  height: 10px;
+  background: #ef4444;
+  border-radius: 50%;
+  position: absolute;
+  left: -4px;
+  top: -4px;
+}

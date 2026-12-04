@@ -1,0 +1,42 @@
+/* Inline action banner — one shared flex/dismiss chrome; the tone classes
+   carry the color. Tones use the design tokens (styles/tokens.css) with a
+   light tone-specific border (as in Toast.module.css) so the inline banners
+   and the toasts read as the same visual family. */
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  border-radius: var(--radius-md);
+}
+
+.text {
+  flex: 1;
+}
+
+.dismiss {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 0 4px;
+}
+
+/* --- Tones (semantic tokens; light tone-specific borders, as in Toast) --- */
+.error {
+  background: var(--color-danger-bg);
+  border: 1px solid #fecaca;
+  color: var(--color-danger);
+}
+
+.success {
+  background: var(--color-success-bg);
+  border: 1px solid #a7f3d0;
+  color: var(--color-success);
+}

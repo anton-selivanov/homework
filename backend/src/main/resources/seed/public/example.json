@@ -1,0 +1,117 @@
+{
+  "id": "example",
+  "name": "Example classroom",
+  "description": "A working family classroom, in one seeder. The demo family (two parents and three kids) is created here, and the admin's content sits on top: posts, occasions, errands, a quiz pool, and a linked book. It also shows the mechanics — comments on a post, a student's hand-written proof on a task, and the errand autoreports the system generates.",
+  "data": {
+    "users": [
+      { "username": "parent1", "email": "parent1@homework.example", "role": "EDITOR", "parent": true, "nickname": "Parent 1", "password": "changeme" },
+      { "username": "parent2", "email": "parent2@homework.example", "role": "EDITOR", "parent": true, "nickname": "Parent 2", "password": "changeme" },
+      { "username": "kid1", "email": "kid1@homework.example", "role": "READER", "parent": false, "nickname": "Kid 1", "password": "changeme" },
+      { "username": "kid2", "email": "kid2@homework.example", "role": "READER", "parent": false, "nickname": "Kid 2", "password": "changeme" },
+      { "username": "reader", "email": "reader@homework.example", "role": "READER", "parent": false, "nickname": "Reader", "password": "changeme" }
+    ],
+    "subjects": [
+      { "name": "Math", "description": "Numbers and arithmetic", "color": "#1565C0", "orderNumber": 1 },
+      { "name": "English", "description": "Reading, writing and language", "color": "#2E7D32", "orderNumber": 2 },
+      { "name": "Science", "description": "How the world works", "color": "#EF6C00", "orderNumber": 3 },
+      { "name": "History", "description": "How we got here", "color": "#4527A0", "orderNumber": 4 }
+    ],
+    "posts": [
+      {
+        "title": "What is a verb?",
+        "subjectName": "English",
+        "authorUsername": "admin",
+        "content": "## What is a verb?\n\nA **verb** is a word that describes an *action* or a *state of being*.\n\n### Action verbs\nAction verbs tell us what someone or something **does**.\n\n> The dog **runs**. The bird **sings**. We **play**.\n\n### State verbs\nState verbs describe how something **is**.\n\n> She **is** happy. They **seem** tired.\n\n### Try it\nCan you find the verb in each of these?\n\n1. The sun shines brightly.\n2. The baby sleeps all day.\n3. We read this book together."
+      },
+      {
+        "title": "Long division, step by step",
+        "subjectName": "Math",
+        "authorUsername": "admin",
+        "content": "## Long division, step by step\n\nLet's work out **84 ÷ 4** together.\n\n### The four moves\nRepeat four moves down the number:\n\n1. **Divide** — how many times does 4 go into 8? Two.\n2. **Multiply** — 2 × 4 = 8.\n3. **Subtract** — 8 − 8 = 0.\n4. **Bring down** the next digit (4).\n\nNow do it again with the 4: 4 ÷ 4 = 1.\n\n### The answer\nPut the top numbers together: **84 ÷ 4 = 21**.\n\n> **Check it:** 21 × 4 = 84. ✓\n\nThe same four moves — *divide, multiply, subtract, bring down* — work for any long division."
+      },
+      {
+        "title": "Why does the sky change colour?",
+        "subjectName": "Science",
+        "authorUsername": "admin",
+        "content": "## Why does the sky change colour?\n\nSunlight looks white, but it is really all the colours of the rainbow mixed together. As it travels through the air, the tiny bits of air bend the colours by different amounts. This is called **scattering**.\n\n### Why blue by day\nShort blue light scatters the most, so it spreads all over the sky. That is why the daytime sky looks blue.\n\n### Why red at sunset\nAt sunset, the light has to travel through *much* more air. The blue scatters away before it reaches you, leaving the red and orange behind. That is the sunset.\n\n> **In short:** blue scatters a lot (day), red travels through (sunset)."
+      },
+      {
+        "title": "A day in the life of a Roman",
+        "subjectName": "History",
+        "authorUsername": "admin",
+        "content": "## A day in the life of a Roman\n\nImagine waking up in ancient Rome, around 100 AD.\n\n### Morning\nYou rise before the sun, with no central heating and no alarm clock. Breakfast is simple — bread, cheese, and maybe some fruit.\n\n### The day's work\nMost Romans worked for their family: in a shop, on a farm, or making things by hand. There were no cars, so people walked or travelled by cart.\n\n### Evening\nAfter a light dinner, the day ends with the family together. In the evening, the city's streets fill with lamps and the day's final bustle.\n\n> **Think about it:** How is a Roman's day different from yours?"
+      },
+      {
+        "title": "The weekly reading log",
+        "subjectName": "English",
+        "authorUsername": "admin",
+        "content": "## The weekly reading log\n\nKeep a short log of what you read each week. Three lines per book is plenty.\n\n### What to write\n1. **What** — the title and who wrote it.\n2. **What it was about** — one or two sentences.\n3. **What you thought** — did it hook you? Why?\n\n### Why it helps\nWriting a few lines about a book makes you *own* it. You remember the story, and next week it is easy to pick it back up.\n\n> Start small: three books a week is a great pace."
+      }
+    ],
+    "occasions": [
+      { "title": "Spelling bee", "subjectName": "English", "dayOffset": 1, "durationDays": 1, "location": "Room 101" },
+      { "title": "Science fair", "subjectName": "Science", "dayOffset": 3, "durationDays": 2, "location": "Lab 2" }
+    ],
+    "errands": [
+      {
+        "title": "Read & Annotate",
+        "description": "Read a chapter and prove you did.",
+        "kind": "SIMPLE",
+        "ownerUsername": "admin",
+        "assigneeUsername": "admin",
+        "subjectName": "English",
+        "dueDayOffset": 2,
+        "tasks": [
+          { "text": "Read the chapter", "done": true, "proof": { "title": "My reading notes", "authorUsername": "admin", "body": "I read Chapter 2 and highlighted the key verbs: run, sing, play. In 'The dog runs', 'runs' is the verb because it tells us what the dog does." } },
+          { "text": "Write a short summary", "done": false }
+        ],
+        "report": true
+      },
+      {
+        "title": "Daily Reading",
+        "description": "Read a little every single day to keep the streak alive.",
+        "kind": "HABIT",
+        "ownerUsername": "admin",
+        "assigneeUsername": "admin",
+        "subjectName": "English",
+        "recurring": true,
+        "habit": { "currentStreak": 3, "longestStreak": 7, "lastCompletedDayOffset": 0 },
+        "report": true
+      },
+      {
+        "title": "Weekly Maths Quiz",
+        "description": "The weekly maths check.",
+        "kind": "QUIZ",
+        "ownerUsername": "admin",
+        "assigneeUsername": "admin",
+        "subjectName": "Math",
+        "dueDayOffset": 5,
+        "quiz": {
+          "quizTitle": "Maths Basics",
+          "shuffle": true,
+          "questions": [
+            { "prompt": "What is 7 × 8?", "type": "CHOICE", "scorerStrategy": "ALL_OR_NOTHING", "options": [ { "text": "54", "score": 0.0 }, { "text": "56", "score": 1.0 }, { "text": "64", "score": 0.0 } ] }
+          ],
+          "submission": { "score": 1.0, "totalCount": 1, "submittedDayOffset": -1 }
+        },
+        "report": true
+      }
+    ],
+
+    "book": {
+      "subject": { "name": "Study Skills", "description": "A linked pocket book on learning that sticks: cover, contents, and three chapters", "color": "#607D8B", "orderNumber": 5 },
+      "authorUsername": "admin",
+      "pages": [
+        { "token": "COVER", "title": "How to Study Effectively — Cover", "body": "# How to Study Effectively\n\n> **📖 How to Study Effectively** · _page 1 of 5_\n> ← [Prev](@LAST@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@CONTENTS@?plain=1) →\n\nA short, pocket-sized book about learning that sticks. Read it once, then keep it by your desk and come back whenever you feel stuck.\n\nUnderstanding is only the beginning. What makes knowledge truly yours is structure, repetition, and checking. Open the [table of contents](@CONTENTS@), or jump straight into [chapter one](@FIRST@)." },
+        { "token": "CONTENTS", "title": "How to Study Effectively — Table of Contents", "body": "# Table of Contents\n\n> **📖 How to Study Effectively** · _page 2 of 5_\n> ← [Prev](@COVER@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@FIRST@?plain=1) →\n\nEverything in the book, in the order to read it:\n\n1. **[Why We Forget](@FIRST@)** — the problem this whole book is about.\n2. **[How to Remember](@MIDDLE@)** — the three habits that beat it.\n3. **[Putting It All Together](@LAST@)** — a small weekly routine you can keep.\n\nNew here? Start at the [cover](@COVER@) and read in order, or open [chapter one](@FIRST@) right away." },
+        { "token": "FIRST", "title": "How to Study Effectively — Why We Forget", "body": "# Why We Forget\n\n> **📖 How to Study Effectively** · _page 3 of 5_\n> ← [Prev](@CONTENTS@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@MIDDLE@?plain=1) →\n\nForgetting is not a failure — it is the default. Most of what you read today will be gone by Friday, and that is your brain working normally, not you being lazy.\n\nMemory fades on a curve, and the shape of that curve is the whole game. Two levers change it:\n\n- **Spacing** — reviewing a little, several times, beats one long session.\n- **Retrieval** — pulling the idea out of your head is what strengthens it, not reading it in.\n\nHold that thought: [how to remember](@MIDDLE@) turns both levers into something you can actually do." },
+        { "token": "MIDDLE", "title": "How to Study Effectively — How to Remember", "body": "# How to Remember\n\n> **📖 How to Study Effectively** · _page 4 of 5_\n> ← [Prev](@FIRST@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@LAST@?plain=1) →\n\n[Why we forget](@FIRST@) was the problem. This page is the method — three habits that flatten the forgetting curve.\n\n1. **Teach it.** Explain the idea out loud, in your own words, to a friend (or a rubber duck).\n2. **Test yourself.** Close the notes and write down everything you remember. The struggle is the learning.\n3. **Schedule the repeat.** Revisit tomorrow, then in three days, then in a week.\n\nEach habit is cheap on its own. Together they turn a single read into lasting understanding — and [putting it all together](@LAST@) shows how to fit them into a week." },
+        { "token": "LAST", "title": "How to Study Effectively — Putting It All Together", "body": "# Putting It All Together\n\n> **📖 How to Study Effectively** · _page 5 of 5_\n> ← [Prev](@MIDDLE@?plain=1) · [Contents](@CONTENTS@?plain=1) · [Next](@COVER@?plain=1) →\n\nThis is the whole book in one small routine. Pick a topic and, three times this week:\n\n- read the material once,\n- close it and explain it back to yourself,\n- come back a little later and do it again.\n\nThat is it. Understanding grows not from reading more, but from returning more. If a habit felt hard, revisit [how to remember](@MIDDLE@); if you want the theory, reread [why we forget](@FIRST@). When you are ready to start again, head back to the [cover](@COVER@).\n\n_The end — or, really, the start._" }
+      ]
+    },
+    "comments": [
+      { "title": "A note on verbs", "parentTitle": "What is a verb?", "authorUsername": "kid1", "body": "A verb is what the sentence *does* — run, jump, think. I keep mixing up the state ones though." },
+      { "title": "Re: verbs — a small tip", "parentTitle": "A note on verbs", "authorUsername": "admin", "body": "Good start. State verbs (is, seem, know) don't show motion — they describe how something *is*. Once you split them, the action verbs are easy." }
+    ]
+  }
+}

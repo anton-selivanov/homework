@@ -1,0 +1,72 @@
+.container {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.container h3 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: var(--color-text-primary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The due / kind / assignee / subject fields share one grid; the track count
+   is set inline from the shared layout preference (`fieldGridColumns`). */
+.fieldGrid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Title / Subject / Due / Kind / Assignee now use the shared `Field` shell
+   (ui/Field.module.css), so their label + input + select styling no longer
+   lives here. `.field` (below) is kept only for the recurring/cron block.
+   The Cancel/Save action row renders through the canonical `ui/FormActions`,
+   so its layout no longer lives here either. */
+
+.cronInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+
+.cronInput:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--color-bg-tertiary);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--color-text-strong);
+}

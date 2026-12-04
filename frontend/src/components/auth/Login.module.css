@@ -1,0 +1,85 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  z-index: 1000;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* NOTE: element selectors inside a CSS module are NOT scoped (only class
+   selectors are), so every rule here is anchored to a hashed class
+   (.card / .form). A bare `button {}` / `label {}` would leak to the whole
+   app — that is exactly what pushed the back button and other controls out
+   of alignment in the top bars. */
+.heading {
+  color: var(--color-text-primary);
+  font-size: 28px;
+  margin: 0 0 8px 0;
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+  margin: 0 0 24px 0;
+}
+
+.error {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* The field rows (each wraps a shared `TextField`) — one 16px gap between
+   them; the label/input look comes from the shared `Field` shell. */
+.form div {
+  margin-bottom: 16px;
+}
+
+/* The shared `Button` (canonical CTA look) — full-width in this card. */
+.submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.about {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 20px 0 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+/* Mobile: tighter card padding so the form fits on small phones.
+   100dvh accounts for the dynamic browser address bar. */
+@media (max-width: 768px) {
+  .container {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .card {
+    padding: 24px 20px;
+    max-width: 100%;
+    margin: 16px;
+  }
+
+  .submit {
+    min-height: 44px;
+  }
+}

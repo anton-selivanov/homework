@@ -1,0 +1,143 @@
+/* Shared SIMPLE-errand task checklist (view / edit / sealed modes). */
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.task.done span {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+/* The task's checkbox + label now render through the shared `ui/CheckboxField`
+   primitive — one branded box, one look for the whole app, and it keeps the
+   input focusable (the old hand-rolled box used `display: none` on the input,
+   which silently dropped it from keyboard focus). `.task .taskRow` (two classes,
+   (0,2,0)) outranks the primitive's own `.row` ((0,1,0)) regardless of module
+   load order, so these layout tweaks win: grow to fill the row, let long labels
+   wrap, and drop the form-field padding (the `.task` row carries its own). */
+.task .taskRow {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+/* The per-task ✕ controls (cancel / remove-proof / delete) render through the
+   shared `ui/IconButton` (`destructive` tone) — the red-hover look now lives in
+   ui/IconButton.module.css. */
+
+/* Quiet note under the list (e.g. the sealed-assignee notice): the same style
+   as the page's sealed quiz/habit notes — hairline rule + small grey text. */
+.note {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #f0f0f0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.addTaskRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.addTaskInput {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+}
+
+.addTaskInput:focus {
+  outline: none;
+  border-color: #93c5fd;
+  background: var(--color-bg-primary);
+}
+
+/* The "Add" submit button renders through `ui/SubmitButton` → `ui/Button`
+   (tone `primary`), so its colour/size are canonical; only the layout
+   (don't stretch in the flex row) is local. */
+.addTaskBtn {
+  width: fit-content;
+}
+
+/* Per-task right-side meta cluster (weight / proof / controls). */
+.taskMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.weightField {
+  display: inline-flex;
+  align-items: center;
+}
+
+.weightField input,
+.proofForm input {
+  width: 56px;
+  padding: 4px 6px;
+  font-size: 13px;
+  color: var(--color-text-strong);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 6px;
+}
+
+.weightField input:focus,
+.proofForm input:focus {
+  outline: none;
+  border-color: #93c5fd;
+  background: var(--color-bg-primary);
+}
+
+.weightBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 10px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.proofLink {
+  font-size: 12px;
+  font-weight: 500;
+  color: #2563eb;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.proofLink:hover {
+  text-decoration: underline;
+}
+
+.proofForm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.proofForm input {
+  width: 72px;
+}
+
+/* The "Link" / "+ proof" quiet buttons render through `ui/Button` (ghost/sm);
+   the per-task ✕ remove / delete controls render through `ui/IconButton`
+   (`destructive` tone). */

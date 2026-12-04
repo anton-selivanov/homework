@@ -1,0 +1,18 @@
+{
+  "id": "english-quiz",
+  "name": "English quiz",
+  "description": "The English (language) question pool — a reusable bank QUIZ errands can point at. Find-or-create by title.",
+  "data": {
+    "quizzes": [
+      {
+        "title": "Language Bank",
+        "shuffle": false,
+        "questions": [
+          { "prompt": "Which word is a noun?", "type": "CHOICE", "scorerStrategy": "ALL_OR_NOTHING", "options": [ { "text": "run", "score": 0 }, { "text": "quickly", "score": 0 }, { "text": "city", "score": 1 }, { "text": "happy", "score": 0 } ] },
+          { "prompt": "Fill in the blank: She ___ to school every day.", "type": "TEXT", "scorerStrategy": "PARTIAL_CREDIT", "options": [ { "text": "goes", "score": 1 }, { "text": "go", "score": 0.5 }, { "text": "gone", "score": 0 } ] },
+          { "prompt": "What is the past tense of 'write'?", "type": "CHOICE", "scorerStrategy": "ALL_OR_NOTHING", "options": [ { "text": "writed", "score": 0 }, { "text": "wrote", "score": 1 }, { "text": "writes", "score": 0 }, { "text": "written", "score": 0.5 } ] }
+        ]
+      }
+    ]
+  }
+}

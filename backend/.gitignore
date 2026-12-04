@@ -1,0 +1,5 @@
+target/
+uploads/
+
+# Local-only Spring Boot config overrides (e.g. app.seed.private-dir) — never commit
+config/

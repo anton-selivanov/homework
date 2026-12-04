@@ -1,0 +1,29 @@
+/* The shared "card footer / meta line" — hairline-topped, muted small text.
+   One look for PostCard / ErrandList / PostDetail / the sealed errand notes,
+   so the app's quiet metadata rows can't drift (previously an identical
+   `.meta` / `.cardFooter` / `.sealedNote` in each of those modules). */
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* The compact list-card tier (PostCard / ErrandList): a touch smaller + muted,
+   with a lighter hairline, matching the list cards. */
+.compact {
+  border-top-color: #f3f4f6;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  gap: 4px 12px;
+}
+
+/* Space the items to the edges (the "Due … Kind" card footer). */
+.spread {
+  justify-content: space-between;
+}

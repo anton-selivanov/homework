@@ -1,0 +1,13 @@
+/* Shared subject-name pill. This is only the last-resort fallback when the
+   caller passes neither a `className` nor a color; in practice every caller
+   supplies its own badge class (and the inline style then paints the subject's
+   color). Kept neutral so it never competes with a caller's class. */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 12px;
+  font-weight: 500;
+}

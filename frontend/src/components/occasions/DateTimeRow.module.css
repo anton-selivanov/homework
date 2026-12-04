@@ -1,0 +1,23 @@
+/* Two shared `TextField`s (a date + a time) side by side. Each child is a
+   `Field` (label above control, styled in `ui/Field.module.css`), so we only
+   need to make the two share the row evenly. Vertical rhythm to the next block
+   comes from the `.card` flex-column gap (OccasionForm), so this row carries
+   no bottom margin of its own (it would double the Start/End → Location gap).
+   The 16px date↔time gap is matched by `OccasionForm`'s field-grid column-gap. */
+.formRow {
+  display: flex;
+  gap: 16px;
+}
+
+.formRow > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Mobile: stack the date and time fields vertically. */
+@media (max-width: 768px) {
+  .formRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

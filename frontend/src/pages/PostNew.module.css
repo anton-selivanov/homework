@@ -1,0 +1,44 @@
+/* /posts/new — the detail-page shell (same width as PostDetail, top bar, and
+   card) hosting the shared PostEditorForm. Width follows the shared layout
+   preference (`style` prop, via `utils/layout.maxWidthForColumns`). */
+
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Page header — the shared `PageHeader` (spread layout) + Cancel/Create actions. */
+
+/* Card shell: the generic box (bg/border/radius/shadow) comes from the global
+   `.ui-card` class (styles/card.css); the local rule keeps only what's unique. */
+.card {
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 28px 28px 20px;
+}
+
+.notAllowed {
+  margin: 24px 0;
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* Mobile: full-bleed card, tappable controls. */
+@media (max-width: 768px) {
+  .container {
+    margin: 12px auto;
+    padding: 0 12px;
+  }
+
+  .topBar {
+    margin-bottom: 14px;
+  }
+
+  .card {
+    padding: 20px 16px 16px;
+    border-radius: 10px;
+  }
+}

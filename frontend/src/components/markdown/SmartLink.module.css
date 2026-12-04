@@ -1,0 +1,97 @@
+/* Cross-reference links in markdown content (posts ↔ errands ↔ occasions). */
+.errandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 10px;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #b45309;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.errandLink:hover {
+  background: #fef3c7;
+  border-color: #d97706;
+  text-decoration: underline;
+}
+
+.postLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 10px;
+  border: 1px solid var(--color-primary);
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.postLink:hover {
+  background: #dbeafe;
+  border-color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+.occasionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 10px;
+  border: 1px solid #059669;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.occasionLink:hover {
+  background: #d1fae5;
+  border-color: #047857;
+  text-decoration: underline;
+}
+
+.icon {
+  font-size: 0.9em;
+}
+
+.externalLink {
+  color: #4338ca;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Inline navigation link (the book's `← Prev · Contents · Next →`) — a clean,
+   borderless text link, deliberately lighter than the cross-reference pill. */
+.plainLink {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.plainLink:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}

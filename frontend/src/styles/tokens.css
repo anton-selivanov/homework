@@ -1,0 +1,114 @@
+/**
+ * Design tokens — single source of truth for the app's visual primitives.
+ *
+ * Import this file once (in index.css or main.tsx). Components reference
+ * tokens via CSS custom properties, e.g. `color: var(--color-primary)`.
+ *
+ * Convention:
+ *   --color-*    → palette (brand, semantic, neutral)
+ *   --spacing-*  → padding / margin scale
+ *   --radius-*   → border-radius scale
+ *   --font-*     → font-size / weight
+ *   --shadow-*   → box-shadow scale
+ */
+:root {
+  /* --- Colors: brand --- */
+  --color-primary: #0b5ed7;
+  --color-primary-hover: #0a4ab5;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+
+  /* --- Colors: semantic --- */
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-danger-bg: #fee2e2;
+  --color-success: #059669;
+  --color-success-bg: #d1fae5;
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+
+  /* --- Colors: neutral / text --- */
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+  --color-text-strong: #374151; /* darker body/heading text (slate-700) */
+  --color-text-soft: #475569; /* mid-grey labels (slate-600) */
+  --color-text-inverse: #ffffff; /* text on colored fills (buttons, badges) */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f9fafb;
+  --color-bg-tertiary: #f3f4f6;
+  --color-border: #d1d5db;
+  --color-border-light: #e5e7eb;
+  --color-overlay: rgba(0, 0, 0, 0.5);
+
+  /* --- Spacing --- */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* --- Border radius --- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* --- Font sizes --- */
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+
+  /* --- Font weights --- */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* --- Shadows --- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  /* --- Transitions --- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.3s ease;
+
+  /* --- Z-index scale --- */
+  --z-sidebar: 100;
+  --z-modal: 1000;
+  --z-modal-content: 1001;
+  --z-toast: 1100;
+
+  /* --- Breakpoints ---
+   * Documented here for reference. CSS custom properties can't be used
+   * directly inside `@media` conditions, so component styles use the literal
+   * values below. The JS side derives its queries from `utils/breakpoints.ts`,
+   * and `breakpoints.test.ts` asserts the two sides agree. */
+  --breakpoint-mobile: 768px; /* <= 768px  => "mobile" shell (top bar + bottom nav) + single-day schedule */
+  --breakpoint-tablet: 1024px; /* <= 1024px => "tablet" (CSS @media 1023px rules) */
+  --breakpoint-wide: 769px; /* >= 769px  => full 7-day schedule grid (useScheduleGrid) */
+
+  /* --- Touch --- */
+  --tap-target: 44px; /* minimum touch-target size (iOS/Android HIG) */
+
+  /* --- Control heights (single-line input / select / one textarea row) ---
+   * The two tiers of the app's form controls. Standard fields (editors, forms)
+   * use --control-height; the compact list-page header / editor-toolbar control
+   * line uses --control-height-sm (it pairs with the 34px header buttons).
+   * Reference these — never an ad-hoc height — so every <select>/<input>
+   * renders the same height across the whole site. */
+  --control-height: 44px;
+  --control-height-sm: 34px;
+
+  /* --- Mobile chrome heights (AppShell reserves this much space) --- */
+  --topbar-h: 48px;
+  --bottomnav-h: 56px;
+}

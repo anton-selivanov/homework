@@ -1,0 +1,124 @@
+/* AdminLogs — admin-only audit-trail view. Follows the AdminUsers page chrome
+   (3-column header: controls left · title centered · action right) and the
+   shared design tokens. */
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns` — the 1/2/3/4-column widths). */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* --- Filter bar (the "control panel") — centered as a unit, content left
+   inside. --------------------------------------------------------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-secondary);
+}
+
+.filterActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* The ↺ reset button renders through the shared `ui/Button` (ghost/sm) —
+   the quiet reset style lives in ui/Button.module.css. */
+
+/* --- States --------------------------------------------------------------- */
+.hint {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.totalHint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0 0 8px;
+}
+
+/* --- The trail ------------------------------------------------------------ */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 170px minmax(130px, 1fr) minmax(170px, 1.2fr) 2fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-border-light);
+  font-size: var(--font-size-base);
+}
+
+.row:first-child {
+  border-top: none;
+}
+
+.timestamp {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  font-size: var(--font-size-sm);
+}
+
+.actor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--color-text-strong);
+}
+
+.roleBadge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-strong);
+  white-space: nowrap;
+}
+
+.action {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.details {
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Mobile: the 4-column row stacks. */
+@media (max-width: 768px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .timestamp {
+    white-space: normal;
+  }
+
+  .action {
+    white-space: normal;
+  }
+}

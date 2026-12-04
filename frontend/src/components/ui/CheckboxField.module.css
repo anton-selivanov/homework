@@ -1,0 +1,75 @@
+/* A labelled checkbox (see CheckboxField.tsx). One look for the whole app:
+   the native input stays focusable and in the accessibility tree (visually
+   hidden, NOT display:none), and a 20px branded box is drawn in its place. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+/* Dim the whole row (not just the hidden input) when disabled. */
+.row:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Visually hidden but still focusable + in the accessibility tree. */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+}
+
+.box {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  flex-shrink: 0;
+  /* A checkbox box is never struck through — so a "done" list row's
+     `text-decoration: line-through` on the label can't run through the ✓. */
+  text-decoration: none;
+}
+
+.input:checked + .box {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.input:checked + .box::after {
+  content: '✓';
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Keyboard focus ring: the hidden input keeps focus; draw the ring on the box. */
+.input:focus-visible + .box {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.labelText {
+  color: var(--color-text-primary);
+  /* Long unbroken labels (e.g. a task title) wrap instead of overflowing the row. */
+  overflow-wrap: break-word;
+}
+
+/* Muted detail on the same line (the Settings "(…)" idiom). */
+.hint {
+  color: var(--color-text-secondary);
+}

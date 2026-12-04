@@ -1,0 +1,9 @@
+/* Shared quiz create/edit fields (title + subject picker).
+   The label/control styling comes from the shared `Field` shell
+   (ui/Field.module.css) — this file keeps only the responsive track layout
+   that spans the two fields. */
+.fieldGrid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}

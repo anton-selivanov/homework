@@ -1,0 +1,86 @@
+/* Editor-specific layout for MarkdownEditor (decoupled from the form shell). */
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+}
+
+/* Single content card: the markdown source (textarea) and the rendered
+   preview share ONE box, switched by the toolbar toggle. */
+.editorCard {
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  flex-wrap: wrap;
+}
+
+/* Inline media drawer (opened by the `🖼 Media` toolbar button). Sits between
+   the toolbar and the editor body so the textarea stays visible underneath. */
+.mediaDrawer {
+  padding: 10px 12px;
+  border-top: 1px solid #ccc;
+  background: var(--color-bg-tertiary);
+}
+
+/* The ✏️/👁️ edit/preview toggle lives in the shared `ui/SegmentedControl`
+   primitive now — its styles are in `ui/SegmentedControl.module.css`. */
+
+/* The pane both views render into — same min-height so switching views
+   doesn't resize the card. */
+.editorBody {
+  padding: 10px;
+  min-height: 260px;
+}
+
+.editorTextarea {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-primary);
+  padding: 0;
+  border: none;
+  background: transparent;
+  resize: vertical;
+}
+
+.editorTextarea:focus {
+  outline: none;
+}
+
+/* Preview view with no content yet. */
+
+/* Cross-reference syntax hint below the content panel. */
+.hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--color-bg-tertiary);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--color-text-strong);
+}

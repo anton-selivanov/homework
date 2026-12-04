@@ -1,0 +1,68 @@
+.wrap {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px 24px 24px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* Reset the leaked global button margins (see Login.module.css) that would push
+   the controls off the shared row — same guard as PostsControlPanel. */
+.header button {
+  margin: 0;
+}
+
+/* The search input + its icon + helper caption now render through the shared
+   `ui/SearchField` primitive (styled in `ui/SearchField.module.css`); this box
+   only keeps the flex sizing that lets it grow in the header row. */
+.searchbox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 160px;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: none;
+}
+
+/* The icon-only domain type toggles (📄/📋/📅) and the ⚑/💬 toggles all render
+   through the shared `ui/ToggleIconButton` primitive (styled in
+   ui/ToggleIconButton.module.css) — one look for every icon toggle in this row,
+   so they can't drift. The domain chips use `size="sm"`; the ⚑/💬 use `md`.
+   (The 1–4 "layout columns" select is the shared
+   components/ui/LayoutColumnsSelect, styled in its own module.) */
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hint {
+  margin: 0;
+  padding: 0;
+  color: #8a94a3;
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .wrap {
+    padding: 12px;
+  }
+
+  .searchbox {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,22 @@
+/* Habit section body — the "completed today" state (streak label + report link
+   + CTA). `completedWrap` / `completedLabel` moved from
+   SealedErrandView.module.css. The report link and the sealed note render
+   through the shared `ui/ReportLink` / `ui/MetaRow` primitives. */
+
+.completedWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.completedLabel {
+  color: #10b981;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* The "Write proof to complete" CTA now renders through the shared `ui/Button`
+   primitive (tone `primary`), so its colour/size live in one place. The report
+   link renders through `ui/ReportLink` and the sealed note through `ui/MetaRow`
+   (both styled in their own modules). */

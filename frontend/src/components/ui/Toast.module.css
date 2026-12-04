@@ -1,0 +1,91 @@
+/* Global toast viewport + items. Tones use the design tokens (styles/tokens.css),
+   matching the InlineBanner look (tone bg + light border). */
+
+/* Fixed, top-center stack. Sits at the top of the z-scale (--z-toast = 1100) so it
+   floats above the shell, the sidebar and modals. The gaps between toasts let
+   clicks through (pointer-events opt back in on each toast). */
+.viewport {
+  position: fixed;
+  top: var(--spacing-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: min(92vw, 420px);
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  animation: toast-in var(--transition-base) ease;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.icon {
+  flex: 0 0 auto;
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.message {
+  flex: 1;
+}
+
+.dismiss {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  padding: 0 4px;
+}
+
+/* --- Tones (semantic tokens for bg + text; light tone-specific borders, as in the banners) --- */
+.info {
+  background: var(--color-bg-tertiary);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-strong);
+}
+
+.success {
+  background: var(--color-success-bg);
+  border: 1px solid #a7f3d0;
+  color: var(--color-success);
+}
+
+.warning {
+  background: var(--color-warning-bg);
+  border: 1px solid #fcd34d;
+  color: var(--color-warning);
+}
+
+.error {
+  background: var(--color-danger-bg);
+  border: 1px solid #fecaca;
+  color: var(--color-danger);
+}

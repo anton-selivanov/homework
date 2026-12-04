@@ -1,0 +1,172 @@
+/* Default content wrapper */
+.contentWrapper {
+  color: var(--color-text-strong);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Default text fragment style (applied to markdown text portions) */
+.textFragment {
+  color: var(--color-text-strong);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 4px 0;
+}
+
+/* Default embedded image style (used by all callers) */
+.embeddedImage {
+  width: auto;
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 4px;
+  border: 1px solid var(--color-border-light);
+  background: var(--color-bg-secondary);
+  display: inline-block;
+  vertical-align: top;
+  flex-shrink: 0;
+}
+
+/* Clickable inline image (lightbox "click to enlarge" mode). */
+.embeddedImageClickable {
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.embeddedImageClickable:hover {
+  opacity: 0.85;
+}
+
+/* Inline audio player (embedded `![alt](x.mp3)`). Full-width so the native
+   controls have room; a fixed height keeps it compact in the reading flow. */
+.embeddedAudio {
+  width: 100%;
+  max-width: 100%;
+  height: 44px;
+  margin: 4px 0;
+  display: block;
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+}
+
+/* Inline, viewable PDF (embedded `![alt](x.pdf)`), rendered by the browser's
+   native PDF viewer inside the iframe. */
+.embeddedPdf {
+  width: 100%;
+  height: 640px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  margin: 4px 0;
+  display: block;
+}
+
+/* Inline PDF that can be enlarged: a positioning box around the inline viewer
+   that also hosts the ⤢ expand button (top-right) opening the full-screen
+   reader. The viewer keeps the `.embeddedPdf` sizing inside it. */
+.embeddedPdfWrap {
+  position: relative;
+  display: block;
+}
+
+/* The ⤢ expand chip floats over the inline viewer's top-right corner. A light
+   background + shadow keeps it readable over a white PDF page. */
+.pdfExpand {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+  transition: background-color var(--transition-fast);
+}
+
+.pdfExpand:hover {
+  background: #ffffff;
+}
+
+/* Mobile: larger reading text and full-width, uncropped media so photos read
+   comfortably at phone width instead of sitting inline at natural size. */
+/* ── File link (non-visual media: pdf, doc, zip, etc.) ────────────── */
+.fileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-strong);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 4px;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.fileLink:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+.fileIcon {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.fileLink:hover .fileIcon {
+  color: #3b82f6;
+}
+
+.fileName {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320px;
+}
+
+@media (max-width: 768px) {
+  .contentWrapper,
+  .textFragment {
+    font-size: 16px;
+  }
+
+  .embeddedImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 12px 0;
+  }
+
+  .embeddedAudio {
+    margin: 12px 0;
+  }
+
+  .embeddedPdf {
+    height: 480px;
+    margin: 12px 0;
+  }
+
+  .fileLink {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    margin: 8px 0;
+  }
+
+  .fileName {
+    max-width: none;
+  }
+}

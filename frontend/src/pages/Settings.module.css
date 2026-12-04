@@ -1,0 +1,78 @@
+.container {
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 12px;
+  }
+}
+
+/* Card shell: the generic box (bg/border/radius/shadow) comes from the global
+   `.ui-card` class (styles/card.css); the local rule keeps only what's unique. */
+.card {
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Autosave status shown in the header (there is no save button — every
+   change saves itself): "Saving…" while the PUT is in flight, "✓ Saved"
+   right after. */
+.saving,
+.saved {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.saving {
+  color: var(--color-text-muted);
+}
+
+.saved {
+  color: var(--color-success);
+}
+
+/* Element selectors inside a CSS module are NOT scoped — anchor every rule
+   to the hashed .form class so nothing leaks to the rest of the app. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Two-column row for nickname + default subject (+ the editors-only "items per
+   page") — applied only in multi-column layout (see the conditional class in
+   Settings.tsx); in single-column layout each field takes its own full-width
+   row. Each field keeps its stacked label → input → hint layout. Anchored to
+   .form so this (0,2,0) rule wins over `.form div`'s (0,1,1) flex-column. The
+   680px fallback covers a narrow viewport that outruns the page width. */
+.form .fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+@media (max-width: 680px) {
+  .form .fieldRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The nickname / default-subject / items-per-page fields now use the shared
+   `ui/` primitives (`TextField`, `SelectField`) — one look for the whole app. */
+
+.info {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.info p {
+  margin: 0;
+}

@@ -1,0 +1,33 @@
+.weeklyGridDayColumn {
+  flex: 1;
+  position: relative;
+  border-right: 1px solid var(--color-border-light);
+  min-height: 0;
+  /* Don't let the column get squished below 70px in the 769–1023px band
+     where the 7-day grid is tight. The body scrolls horizontally instead. */
+  min-width: 70px;
+}
+
+.weeklyGridDayColumn:last-child {
+  border-right: none;
+}
+
+.weeklyGridDayColumn.today {
+  background: rgba(59, 130, 246, 0.04);
+}
+
+.weeklyGridTimeLine {
+  height: 60px;
+  border-bottom: 1px dashed var(--color-border-light);
+  box-sizing: border-box;
+}
+
+.weeklyGridClickOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+}

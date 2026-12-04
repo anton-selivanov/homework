@@ -1,0 +1,45 @@
+.container {
+  padding: 24px;
+  /* max-width comes from the shared layout preference (`style` prop, via
+     `utils/layout.maxWidthForColumns`) — the 1/2/3/4-column widths. */
+  margin: 0 auto;
+}
+
+/* The title row + the "Author / Assignee" filter toolbar now live in the shared
+   `ui/PageHeader` (`layout="list"`; styled in ui/PageHeader.module.css) + the
+   presentational `errands/ErrandListToolbar` (styled by the ui controls it
+   composes: FilterSelect / Button / LayoutColumnsSelect / ToggleIconButton).
+   This module keeps only the page-specific bits: the quiz (🧩) entry point
+   and the list spacing below. */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The errand cards render through the presentational `errands/ErrandCard`
+   (styled in ErrandCard.module.css). */
+
+/* Quizzes entry point — a quiet icon button (matches the app's icon-button
+   style: borderless, transparent, hover-grey), sitting on the header row beside
+   the "+ Errand" primary action. */
+.quizBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  margin: 0; /* defense against leaked element selectors (see .header comment) */
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: fit-content; /* hug the icon — overrides the leaked global `button { width: 100% }` */
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.quizBtn:hover {
+  background: var(--color-bg-tertiary);
+}
